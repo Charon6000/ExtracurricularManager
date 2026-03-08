@@ -1,45 +1,96 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import type { User, AuthState } from '../types';
+import { supabase } from '../lib/supabase';
 
 const AuthContext = createContext<AuthState | null>(null);
 
-const MOCK_USERS: Record<string, User & { password: string }> = {
-  'admin@domskraju.pl': { id: '1', name: 'Jan Kowalski', email: 'admin@domskraju.pl', role: 'admin', password: 'admin123' },
-  'rodzic@domskraju.pl': { id: '2', name: 'Anna Kowalska', email: 'rodzic@domskraju.pl', role: 'parent', password: 'rodzic123' },
-  'wolontariusz@domskraju.pl': { id: '3', name: 'Marek Nowak', email: 'wolontariusz@domskraju.pl', role: 'volunteer', password: 'wolontariusz123' },
-};
+async function fetchProfile(userId: string): Promise<User | null> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('id, first_name, last_name, email, role')
+    .eq('id', userId)
+    .single();
+  if (error) return null;
+  if (!data) return null;
+  return {
+    id: data.id,
+    name: `${data.first_name} ${data.last_name}`,
+    email: data.email,
+    role: data.role,
+  };
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => {
-    const stored = localStorage.getItem('dns_user');
-    return stored ? JSON.parse(stored) : null;
-  });
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const login = useCallback(async (email: string, password: string) => {
-    const found = MOCK_USERS[email.toLowerCase()];
-    if (!found) throw new Error('Nieprawidłowy email lub hasło');
-    const { password: pw, ...userData } = found;
-    if (pw !== password) throw new Error('Nieprawidłowy email lub hasło');
-    setUser(userData);
-    localStorage.setItem('dns_user', JSON.stringify(userData));
+  useEffect(() => {
+    let mounted = true;
+
+    async function init() {
+      const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user && mounted) {
+          const profile = await fetchProfile(session.user.id);
+          if (mounted) setUser(profile);
+        }
+      if (mounted) setLoading(false);
+    }
+
+    init();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, _session) => {
+      if (event === 'SIGNED_OUT') {
+        setUser(null);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
-  const logout = useCallback(() => {
+  const login = useCallback(async (email: string, password: string) => {
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedPassword = password.trim();
+    if (!normalizedEmail || !normalizedPassword) {
+      throw new Error('Podaj email i haslo.');
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: normalizedEmail,
+      password: normalizedPassword,
+    });
+    if (error) {
+      const code = (error as any)?.code;
+      if (code === 'email_provider_disabled') {
+        throw new Error('Logowanie email/haslo jest wylaczone w ustawieniach Supabase.');
+      }
+      if ((error as any)?.status === 422) {
+        throw new Error('Nieprawidlowy email lub haslo.');
+      }
+      throw new Error(error.message);
+    }
+    if (data.user) {
+      const profile = await fetchProfile(data.user.id);
+      setUser(profile);
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    await supabase.auth.signOut();
     setUser(null);
-    localStorage.removeItem('dns_user');
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, loading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth(): AuthState {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 }
-

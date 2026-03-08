@@ -1,23 +1,74 @@
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { supabase } from '../../lib/supabase';
 
-const STUDENT_DATA: Record<string, {
-  name: string;
-  grade: string;
-  parent: string;
-  parentPhone: string;
-  volunteer: string;
-  attendance: number;
-  classes: string[];
-  notes: string;
-}> = {
-  '1': { name: 'Adam Nowak', grade: 'Klasa 8', parent: 'Jan Nowak', parentPhone: '+48 123 456 789', volunteer: 'Marek Wiśniak', attendance: 92, classes: ['Matematyka', 'Fizyka'], notes: 'Uczeń bardzo zdolny, wymaga dodatkowych wyzwań.' },
-  '2': { name: 'Zosia Kowalska', grade: 'Klasa 6', parent: 'Ewa Kowalska', parentPhone: '+48 987 654 321', volunteer: 'Anna Nowak', attendance: 87, classes: ['Angielski', 'Plastyka'], notes: 'Dobra postawa, aktywna na zajęciach.' },
-};
+interface StudentData {
+  id: string;
+  first_name: string;
+  last_name: string;
+  grade: string | null;
+  parent: { first_name: string; last_name: string; email: string; phone: string | null } | null;
+  volunteer: { first_name: string; last_name: string } | null;
+  class_enrollments: { classes: { name: string; time: string | null; location: string | null } }[];
+}
 
 export default function AdminStudentDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const student = STUDENT_DATA[id || '1'] || STUDENT_DATA['1'];
+  const [student, setStudent] = useState<StudentData | null>(null);
+  const [attendanceRecords, setAttendanceRecords] = useState<{ status: string }[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!id) {
+      setLoading(false);
+      setError('Brak identyfikatora ucznia.');
+      return;
+    }
+    const load = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const { data, error: studentError } = await supabase
+          .from('students')
+          .select('*, parent:profiles!students_parent_id_fkey(first_name, last_name, email, phone), volunteer:profiles!students_volunteer_id_fkey(first_name, last_name), class_enrollments(classes(name, time, location))')
+          .eq('id', id)
+          .single();
+
+        if (studentError) throw studentError;
+        setStudent(data as StudentData | null);
+
+        const { data: attData, error: attendanceError } = await supabase
+          .from('attendance')
+          .select('status')
+          .eq('student_id', id);
+
+        if (attendanceError) throw attendanceError;
+        setAttendanceRecords(attData || []);
+      } catch (e: any) {
+        setStudent(null);
+        setAttendanceRecords([]);
+        setError(e?.message || 'Nie udało się załadować danych ucznia.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, [id]);
+
+  if (loading) return <div className="text-center text-slate-400 py-8">Ładowanie...</div>;
+  if (error) return <div className="text-center text-red-500 py-8">{error}</div>;
+  if (!student) return <div className="text-center text-slate-400 py-8">Nie znaleziono ucznia.</div>;
+
+  const name = `${student.first_name} ${student.last_name}`;
+  const parentName = student.parent ? `${student.parent.first_name} ${student.parent.last_name}` : '—';
+  const parentPhone = student.parent?.phone || '—';
+  const volunteerName = student.volunteer ? `${student.volunteer.first_name} ${student.volunteer.last_name}` : '—';
+  const classes = student.class_enrollments.map(e => e.classes.name);
+  const totalAtt = attendanceRecords.length;
+  const presentAtt = attendanceRecords.filter(a => a.status === 'present').length;
+  const attendancePct = totalAtt > 0 ? Math.round((presentAtt / totalAtt) * 100) : 0;
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl">
@@ -32,11 +83,11 @@ export default function AdminStudentDetails() {
         {/* Profile card */}
         <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col items-center text-center gap-3">
           <div className="size-20 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-2xl">
-            {student.name.split(' ').map((n: string) => n[0]).join('')}
+            {student.first_name[0]}{student.last_name[0]}
           </div>
           <div>
-            <h2 className="text-xl font-black">{student.name}</h2>
-            <p className="text-slate-500">{student.grade}</p>
+            <h2 className="text-xl font-black">{name}</h2>
+            <p className="text-slate-500">{student.grade || ''}</p>
           </div>
           <span className="px-3 py-1 bg-[#13ec37]/10 text-[#102213] text-xs font-bold rounded-full">Aktywny</span>
         </div>
@@ -46,10 +97,10 @@ export default function AdminStudentDetails() {
           <h3 className="font-bold text-lg">Informacje</h3>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { label: 'Rodzic/Opiekun', value: student.parent },
-              { label: 'Telefon', value: student.parentPhone },
-              { label: 'Wolontariusz', value: student.volunteer },
-              { label: 'Frekwencja', value: `${student.attendance}%` },
+              { label: 'Rodzic/Opiekun', value: parentName },
+              { label: 'Telefon', value: parentPhone },
+              { label: 'Wolontariusz', value: volunteerName },
+              { label: 'Frekwencja', value: `${attendancePct}%` },
             ].map(item => (
               <div key={item.label}>
                 <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">{item.label}</p>
@@ -60,15 +111,15 @@ export default function AdminStudentDetails() {
           <div>
             <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Zajęcia</p>
             <div className="flex flex-wrap gap-2">
-              {student.classes.map((c: string) => (
+              {classes.map((c: string) => (
                 <span key={c} className="px-3 py-1 bg-[#13ec37]/10 text-[#102213] text-sm font-bold rounded-full">{c}</span>
               ))}
             </div>
           </div>
-          {student.notes && (
+          {student.parent?.email && (
             <div className="p-3 bg-slate-50 rounded-xl">
-              <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Notatki</p>
-              <p className="text-sm text-slate-700">{student.notes}</p>
+              <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Email rodzica</p>
+              <p className="text-sm text-slate-700">{student.parent.email}</p>
             </div>
           )}
         </div>
@@ -87,25 +138,6 @@ export default function AdminStudentDetails() {
               <span className="text-[10px] text-slate-400">{i + 1}</span>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6">
-        <h3 className="font-bold text-lg mb-4">Akcje</h3>
-        <div className="flex flex-wrap gap-3">
-          <button onClick={() => alert('Edytuj nazwę button clicked')} className="bg-[#13ec37] text-[#102213] px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2">
-            <span className="material-symbols-outlined">edit</span>
-            Edytuj nazwę
-          </button>
-          <button onClick={() => alert('Wypisz z zajęć button clicked')} className="bg-amber-100 text-amber-600 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-amber-200 transition-colors">
-            <span className="material-symbols-outlined">logout</span>
-            Wypisz z zajęć
-          </button>
-          <button onClick={() => alert('Usuń ucznia button clicked')} className="bg-rose-100 text-rose-600 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-rose-200 transition-colors">
-            <span className="material-symbols-outlined">delete</span>
-            Usuń ucznia
-          </button>
         </div>
       </div>
     </div>

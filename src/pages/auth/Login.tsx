@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import type { UserRole } from '../../types';
 
-const ROLE_PATHS = { admin: '/admin', parent: '/parent', volunteer: '/volunteer' } as const;
+const ROLE_PATHS: Record<UserRole, string> = { superadmin: '/admin', parent: '/parent', volunteer: '/volunteer' };
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -13,20 +14,20 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      navigate(ROLE_PATHS[user.role] ?? '/volunteer', { replace: true });
+    }
+  }, [isAuthenticated, user, navigate]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
       await login(email, password);
-      const stored = localStorage.getItem('dns_user');
-      if (stored) {
-        const { role } = JSON.parse(stored);
-        navigate(ROLE_PATHS[role as keyof typeof ROLE_PATHS] ?? '/volunteer');
-      }
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Błąd logowania');
-    } finally {
+    } catch (err: any) {
+      setError(err.message || 'Blad logowania');
       setLoading(false);
     }
   };
@@ -40,7 +41,7 @@ export default function Login() {
           </div>
           <h2 className="text-xl font-bold leading-tight tracking-tight">Dom na Skraju</h2>
         </div>
-        <span className="text-sm font-medium text-slate-500">Portal Społecznościowy</span>
+        <span className="text-sm font-medium text-slate-500">Portal Spolecznosciowy</span>
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center p-6">
@@ -53,8 +54,8 @@ export default function Login() {
               style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXx88jPSmmyCg4vlO-2gK78K0jcnANRDGtHrZgw7mschqDnMrC_0iqVZlnswysQAnInzwidO7AVmz6-FecIcR7ac0Pvc1PUqVS0LLtbsPqJFoySv5N-WhXd3xjB5JTvg9hEEnHLzfVr2FBTKEkVHzWVJGMwoLrA8Ty1KJ_IKPNJe9MKJfRi1SUa9NhpQT6LLb3IkysyH4Waq6W4WIpLJRJBuOn0YO-J9K3WczN3v8uAzHNI1MTbvp0pwmbxPY4YpXvf_GdgKrdUCA6')" }}
             />
             <div className="absolute bottom-0 left-0 right-0 p-10 z-20 bg-gradient-to-t from-[#102213]/80 to-transparent">
-              <h3 className="text-white text-3xl font-bold mb-2">Budujemy przyszłość razem</h3>
-              <p className="text-[#13ec37] font-medium">Miejsce spotkań, nauki i rozwoju dla całej społeczności.</p>
+              <h3 className="text-white text-3xl font-bold mb-2">Budujemy przyszlosc razem</h3>
+              <p className="text-[#13ec37] font-medium">Miejsce spotkan, nauki i rozwoju dla calej spolecznosci.</p>
             </div>
           </div>
 
@@ -62,19 +63,20 @@ export default function Login() {
           <div className="p-8 md:p-12">
             <div className="flex flex-col gap-2 mb-8">
               <h1 className="text-3xl font-black tracking-tight text-slate-900">Witaj w Domu na Skraju</h1>
-              <p className="text-slate-500">Zaloguj się, aby uzyskać dostęp do swojego panelu.</p>
+              <p className="text-slate-500">Zaloguj sie, aby uzyskac dostep do swojego panelu.</p>
             </div>
 
             <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold text-slate-700 px-1">Email lub nazwa użytkownika</label>
+                <label className="text-sm font-semibold text-slate-700 px-1">Email</label>
                 <div className="relative group">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#13ec37] transition-colors">person</span>
                   <input
-                    type="text"
+                    type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    placeholder="Twoja nazwa lub email"
+                    placeholder="Twoj email"
+                    autoComplete="email"
                     className="w-full pl-12 pr-4 py-4 rounded-xl border border-slate-200 bg-white text-slate-900 focus:ring-2 focus:ring-[#13ec37]/50 focus:border-[#13ec37] outline-none transition-all"
                   />
                 </div>
@@ -82,8 +84,7 @@ export default function Login() {
 
               <div className="flex flex-col gap-2">
                 <div className="flex justify-between items-center px-1">
-                  <label className="text-sm font-semibold text-slate-700">Hasło</label>
-                  <a href="#" className="text-xs font-bold text-[#13ec37] hover:underline">Zapomniałeś hasła?</a>
+                  <label className="text-sm font-semibold text-slate-700">Haslo</label>
                 </div>
                 <div className="relative group">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#13ec37] transition-colors">lock</span>
@@ -91,7 +92,8 @@ export default function Login() {
                     type={showPass ? 'text' : 'password'}
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder="********"
+                    autoComplete="current-password"
                     className="w-full pl-12 pr-12 py-4 rounded-xl border border-slate-200 bg-white text-slate-900 focus:ring-2 focus:ring-[#13ec37]/50 focus:border-[#13ec37] outline-none transition-all"
                   />
                   <button type="button" onClick={() => setShowPass(p => !p)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#13ec37]">
@@ -109,15 +111,30 @@ export default function Login() {
                 disabled={loading}
                 className="mt-2 w-full bg-[#13ec37] text-[#102213] font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-[#13ec37]/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-60"
               >
-                {loading ? 'Logowanie...' : 'Zaloguj się'}
+                {loading ? 'Logowanie...' : 'Zaloguj sie'}
                 <span className="material-symbols-outlined">arrow_forward</span>
               </button>
 
-              <div className="mt-4 p-4 rounded-xl bg-[#13ec37]/5 border border-[#13ec37]/10 flex gap-3 items-start">
-                <span className="material-symbols-outlined text-[#13ec37]">info</span>
-                <div className="text-xs text-slate-600 leading-relaxed space-y-1">
-                  <p>Portal automatycznie rozpozna Twoje uprawnienia po zalogowaniu.</p>
-                  <p className="text-slate-400">Demo: <strong>admin@domskraju.pl</strong> / admin123 | <strong>rodzic@domskraju.pl</strong> / rodzic123 | <strong>wolontariusz@domskraju.pl</strong> / wolontariusz123</p>
+              <div className="mt-4 p-4 rounded-xl bg-[#13ec37]/5 border border-[#13ec37]/10 flex flex-col gap-2">
+                <div className="flex gap-3 items-start">
+                  <span className="material-symbols-outlined text-[#13ec37]">info</span>
+                  <p className="text-xs text-slate-600">Kliknij aby zaladowac dane logowania:</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { label: 'Admin', email: 'admin@domnskraju.pl', pass: 'Test123!' },
+                    { label: 'Rodzic', email: 'anna.kowalska@email.pl', pass: 'Test123!' },
+                    { label: 'Wolontariusz', email: 'marek.nowak@email.pl', pass: 'Test123!' },
+                  ].map(c => (
+                    <button
+                      key={c.email}
+                      type="button"
+                      onClick={() => { setEmail(c.email); setPassword(c.pass); }}
+                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-[#13ec37] hover:text-[#13ec37] transition-all"
+                    >
+                      {c.label}
+                    </button>
+                  ))}
                 </div>
               </div>
             </form>
@@ -125,7 +142,7 @@ export default function Login() {
             <div className="mt-8 pt-6 border-t border-slate-100 text-center">
               <p className="text-sm text-slate-500">
                 Nie masz konta?{' '}
-                <a href="#" className="text-[#13ec37] font-bold hover:underline">Skontaktuj się z administracją</a>
+                <a href="#" className="text-[#13ec37] font-bold hover:underline">Skontaktuj sie z administracja</a>
               </p>
             </div>
           </div>
@@ -133,7 +150,7 @@ export default function Login() {
       </main>
 
       <footer className="py-6 px-10 text-center">
-        <p className="text-xs text-slate-400">© 2024 Fundacja Dom na Skraju. Wszystkie prawa zastrzeżone.</p>
+        <p className="text-xs text-slate-400">&copy; 2024 Fundacja Dom na Skraju. Wszystkie prawa zastrzezone.</p>
       </footer>
     </div>
   );
