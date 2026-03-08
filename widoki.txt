@@ -1,0 +1,562 @@
+# Architektura widoków aplikacji
+
+Podział systemu na trzy aplikacje:
+
+- **Superadmin — Web**
+- **Wolontariusz — Web**
+- **Rodzic — Android**
+
+Elementy oznaczone `*` to proponowane ulepszenia UX / produktu.
+
+---
+
+# SUPERADMIN — WEB
+
+## A1 — Login
+
+**Elementy:**
+- pole email
+- pole hasło
+- przycisk logowania
+- link reset hasła
+
+---
+
+## A2 — Dashboard
+
+**Statystyki**
+- liczba uczniów
+- liczba wolontariuszy
+- liczba aktywnych zajęć
+- frekwencja tygodniowa
+
+**Dzisiejsze zajęcia**
+- lista zajęć
+- godzina
+- wolontariusz
+- liczba zapisanych uczniów
+
+**Alerty**
+- brak potwierdzeń obecności
+- brak wolontariusza na zajęcia
+
+**Szybkie akcje**
+- utwórz zajęcia
+- wygeneruj użytkownika
+- przejdź do grafiku
+
+`* panel ostatnich aktywności systemu`
+
+---
+
+# Zarządzanie użytkownikami
+
+## A3 — Lista użytkowników
+
+**Tabela:**
+
+- imię
+- nazwisko
+- email
+- rola
+- status konta
+- przypisane zajęcia
+
+**Akcje:**
+
+- edytuj
+- usuń
+- wyślij magic link ponownie
+
+**Filtry:**
+
+- wolontariusze
+- rodzice
+- uczniowie
+
+`* szybkie wyszukiwanie`
+
+---
+
+## A4 — Generowanie użytkownika
+
+**Formularz:**
+
+- imię
+- nazwisko
+- email
+- rola (rodzic / wolontariusz)
+
+**Dodatkowe pola:**
+
+dla rodzica:
+- przypisz dziecko
+
+dla wolontariusza:
+- przypisz uczniów
+
+**Akcje:**
+
+- wygeneruj konto
+- wyślij magic link
+
+`* możliwość generowania wielu użytkowników naraz`
+
+---
+
+# Zarządzanie uczniami
+
+## A5 — Lista uczniów
+
+**Tabela:**
+
+- imię
+- przypisany wolontariusz
+- zapisane zajęcia
+- frekwencja
+
+**Akcje:**
+
+- szczegóły ucznia
+- edycja
+
+---
+
+## A6 — Szczegóły ucznia
+
+**Informacje:**
+
+- imię
+- rodzic
+- przypisany wolontariusz
+
+**Sekcje:**
+
+**Zajęcia**
+- lista zapisanych zajęć
+
+**Frekwencja**
+- obecności
+- nieobecności
+
+**Historia**
+
+`* wykres frekwencji`
+
+---
+
+# Zajęcia
+
+## A7 — Lista zajęć
+
+**Tabela:**
+
+- nazwa zajęć
+- wolontariusz
+- liczba uczniów
+- godzina
+
+**Akcje:**
+
+- szczegóły
+- edycja
+
+---
+
+## A8 — Tworzenie zajęć
+
+**Formularz:**
+
+- nazwa zajęć
+- opis
+- wolontariusz
+- data
+- godzina
+- lokalizacja
+- przypisani uczniowie
+
+**Akcja:**
+
+- utwórz zajęcia
+
+---
+
+## A9 — Szczegóły zajęć
+
+**Informacje:**
+
+- nazwa
+- data
+- wolontariusz
+- lokalizacja
+
+**Sekcje:**
+
+- lista uczniów
+- frekwencja
+
+**Akcje:**
+
+- generuj QR
+- edytuj
+
+`* statystyki zajęć`
+
+---
+
+## A10 — QR kod zajęć
+
+**Elementy:**
+
+- QR kod
+- identyfikator zajęć
+
+**Akcje:**
+
+- pobierz QR
+- wygeneruj nowy
+
+---
+
+# Grafik
+
+## A11 — Grafik
+
+**Widok tygodniowy**
+
+Elementy:
+- dni tygodnia
+- zajęcia
+- wolontariusze
+
+Akcje:
+- przeniesienie zajęć
+- edycja
+
+---
+
+## A12 — Generator grafiku AI
+
+**Formularz:**
+
+- lista uczniów
+- lista wolontariuszy
+
+**Parametry:**
+
+- preferencja stałego wolontariusza
+
+**Akcja:**
+
+- generuj grafik
+
+`* podgląd proponowanego grafiku`
+
+---
+
+# Obecność
+
+## A13 — Panel obecności
+
+**Elementy:**
+
+- lista zajęć
+- liczba obecnych
+- liczba nieobecnych
+
+**Filtr:**
+
+- data
+
+---
+
+# Komunikacja
+
+## A14 — Ogłoszenia
+
+**Lista ogłoszeń**
+
+Elementy:
+- tytuł
+- data
+- odbiorcy
+
+Akcja:
+- dodaj ogłoszenie
+
+---
+
+## A15 — Dodaj ogłoszenie
+
+**Formularz:**
+
+- tytuł
+- treść
+- odbiorcy
+
+**Akcja:**
+
+- opublikuj
+
+---
+
+## A16 — Ogłoszenia indywidualne
+
+**Elementy:**
+
+- wybór użytkownika
+- wiadomość
+
+---
+
+## A17 — Forum
+
+**Elementy:**
+
+- lista wątków
+- dodaj post
+- odpowiedzi
+
+`* możliwość oznaczania ważnych postów`
+
+---
+
+# WOLONTARIUSZ — WEB
+
+## V1 — Login
+
+- email
+- hasło
+- przycisk logowania
+
+---
+
+## V2 — Dashboard
+
+**Elementy:**
+
+- dzisiejsze zajęcia
+- przypisani uczniowie
+- ogłoszenia
+
+`* szybki dostęp do sprawdzania obecności`
+
+---
+
+## V3 — Lista uczniów
+
+**Tabela:**
+
+- imię
+- frekwencja
+- zapisane zajęcia
+
+---
+
+## V4 — Szczegóły ucznia
+
+**Elementy:**
+
+- dane ucznia
+- frekwencja
+- historia zajęć
+
+`* notatki wolontariusza`
+
+---
+
+## V5 — Zajęcia
+
+**Lista zajęć**
+
+Elementy:
+- nazwa
+- godzina
+- uczniowie
+
+---
+
+## V6 — Szczegóły zajęć
+
+**Elementy:**
+
+- lista uczniów
+- status obecności
+
+**Akcje:**
+
+- sprawdź obecność
+- generuj QR
+
+---
+
+## V7 — Sprawdzanie obecności
+
+**Lista uczniów**
+
+Toggle:
+- obecny
+- nieobecny
+
+Akcja:
+- zapisz
+
+---
+
+## V8 — Grafik wolontariusza
+
+**Widok tygodniowy**
+
+- lista zajęć
+- godziny
+
+---
+
+## V9 — Ogłoszenia
+
+- lista ogłoszeń
+
+---
+
+## V10 — Forum
+
+- lista postów
+- dodaj post
+- odpowiedzi
+
+---
+
+## V11 — Zgłoszenie nieobecności wolontariusza
+
+**Formularz:**
+
+- data
+- powód
+
+Akcja:
+- zgłoś nieobecność
+
+---
+
+# RODZIC — ANDROID APP
+
+## P1 — Aktywacja konta
+
+- kliknięcie magic linka
+- ustawienie hasła
+
+---
+
+## P2 — Dashboard
+
+**Dzisiejsze zajęcia**
+
+- nazwa
+- godzina
+- wolontariusz
+
+Akcja:
+- potwierdź obecność
+
+**Alerty**
+
+- brak potwierdzenia
+- zmiany w grafiku
+
+---
+
+## P3 — Grafik
+
+**Widok kalendarza**
+
+Elementy:
+- zajęcia dziecka
+- godziny
+
+---
+
+## P4 — Lista zapisanych zajęć
+
+**Lista:**
+
+- nazwa zajęć
+- wolontariusz
+- godzina
+
+---
+
+## P5 — Szczegóły zajęć
+
+**Elementy:**
+
+- wolontariusz
+- lokalizacja
+- statystyki
+
+Akcja:
+- zgłoś nieobecność
+
+---
+
+## P6 — Zgłoszenie nieobecności
+
+**Formularz:**
+
+- data
+- powód
+
+Akcja:
+- zgłoś
+
+---
+
+## P7 — Dłuższa nieobecność
+
+**Formularz:**
+
+- data od
+- data do
+- powód
+
+---
+
+## P8 — Frekwencja
+
+**Lista:**
+
+- zajęcia
+- obecność
+- nieobecność
+
+`* wykres frekwencji`
+
+---
+
+## P9 — Ustawienia alertów
+
+**Opcje:**
+
+- przypomnienie o zajęciach
+- alert o zmianie grafiku
+
+---
+
+## P10 — Kontakt
+
+**Sekcje:**
+
+- kontakt do wolontariusza
+- kontakt do organizacji
+
+Akcja:
+- zgłoś uwagę
+
+---
+
+# Podsumowanie
+
+**Superadmin:** 17 widoków  
+**Wolontariusz:** 11 widoków  
+**Rodzic:** 10 widoków  
+
+**Łącznie: 38 widoków systemu**

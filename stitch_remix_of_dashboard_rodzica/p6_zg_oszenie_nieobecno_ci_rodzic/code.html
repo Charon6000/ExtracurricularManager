@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec37",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102213",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Zgłoś Nieobecność</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full max-w-md mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden border-x border-primary/10 shadow-xl">
+<!-- Header -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 sticky top-0 z-10 border-b border-primary/10">
+<div class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1">Zgłoś nieobecność</h2>
+</div>
+<!-- Form Content -->
+<div class="flex-1 px-4 py-6 space-y-8">
+<!-- Child Selection -->
+<section>
+<h3 class="text-slate-900 dark:text-slate-100 text-base font-bold mb-4">Wybierz dziecko</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-4 rounded-xl border border-solid border-primary/20 bg-white dark:bg-background-dark/50 p-4 transition-all hover:border-primary/50 cursor-pointer">
+<input checked="" class="h-5 w-5 border-2 border-primary/30 bg-transparent text-primary focus:ring-primary focus:ring-offset-0" name="child" type="radio"/>
+<div class="flex grow flex-col">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Ania Kowalska</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Grupa Biedronki</p>
+</div>
+</label>
+<label class="flex items-center gap-4 rounded-xl border border-solid border-primary/20 bg-white dark:bg-background-dark/50 p-4 transition-all hover:border-primary/50 cursor-pointer">
+<input class="h-5 w-5 border-2 border-primary/30 bg-transparent text-primary focus:ring-primary focus:ring-offset-0" name="child" type="radio"/>
+<div class="flex grow flex-col">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Marek Kowalski</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Grupa Tygryski</p>
+</div>
+</label>
+</div>
+</section>
+<!-- Date and Sessions -->
+<section>
+<h3 class="text-slate-900 dark:text-slate-100 text-base font-bold mb-4">Termin i zakres</h3>
+<div class="grid grid-cols-1 gap-4">
+<div class="relative">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 ml-1">Data nieobecności</label>
+<div class="flex items-center gap-3 rounded-xl border border-primary/20 bg-white dark:bg-background-dark/50 p-4">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-sm w-full font-medium" readonly="" type="text" value="24 Października 2023"/>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-2">
+<button class="px-4 py-2 rounded-full border border-primary bg-primary/10 text-primary text-xs font-bold">Cały dzień</button>
+<button class="px-4 py-2 rounded-full border border-primary/20 bg-transparent text-slate-600 dark:text-slate-400 text-xs font-medium">Zajęcia poranne</button>
+<button class="px-4 py-2 rounded-full border border-primary/20 bg-transparent text-slate-600 dark:text-slate-400 text-xs font-medium">Obiad</button>
+</div>
+</div>
+</section>
+<!-- Reason -->
+<section>
+<h3 class="text-slate-900 dark:text-slate-100 text-base font-bold mb-4">Powód (opcjonalnie)</h3>
+<textarea class="w-full min-h-[120px] rounded-xl border border-primary/20 bg-white dark:bg-background-dark/50 p-4 text-sm focus:border-primary focus:ring-primary/20" placeholder="Wpisz powód nieobecności..."></textarea>
+</section>
+<!-- Submit Button -->
+<div class="pt-4">
+<button class="w-full bg-primary text-slate-900 font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">send</span>
+                    Zgłoś nieobecność
+                </button>
+</div>
+</div>
+<!-- Success Toast Mockup (Hidden by default, shown conceptually) -->
+<!-- 
+        <div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[90%] bg-slate-900 dark:bg-primary text-white dark:text-slate-900 p-4 rounded-xl flex items-center gap-3 shadow-2xl">
+            <span class="material-symbols-outlined">check_circle</span>
+            <p class="text-sm font-medium">Zgłoszenie zostało wysłane pomyślnie</p>
+        </div> 
+        -->
+<!-- Bottom Navigation -->
+<div class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-primary/10 px-4 pb-4 pt-2">
+<div class="flex gap-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-slate-900 dark:text-slate-100" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+</div>
+<p class="text-xs font-medium leading-normal">Dziś</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</div>
+<p class="text-xs font-medium leading-normal">Wiadomości</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</div>
+<p class="text-xs font-medium leading-normal">Ogłoszenia</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</div>
+<p class="text-xs font-medium leading-normal">Więcej</p>
+</a>
+</div>
+</div>
+</div>
+</body></html>

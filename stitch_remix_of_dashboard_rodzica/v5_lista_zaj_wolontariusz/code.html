@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec37",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102213",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Wolontariat - Lista Zajęć</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header / TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 py-4 md:px-20 lg:px-40 bg-background-light/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">volunteer_activism</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Wolontariat</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Zdjęcie profilowe wolontariusza" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKl6dU5tzYZzaCVcOoc1gIjbpPbgPDcNok1lOSU5uvGmNWNh3sddXG7mNTtPBqihpnhcVNzR4eiY-GPuqqqo1oDq4NaWzDKQVxE9lUJBAa9cNeM5QGrgG1xROrx9jobgAmsrH8A_Ub59Q3tNKvcFeoEu1TCrzXksERWp6j3Vcl2Y3yeYME3gr3KzA0v-TetaGrO9fRB9izC3YEzXN0-CW-4-gXrL1fsubjoHYeOpJmbKl3iYhOXQ2x0vXc0bTPQvtpu5LSJSwZlJY")'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-4 md:px-0">
+<!-- Title Section -->
+<div class="flex flex-wrap justify-between gap-3 mb-6">
+<div class="flex min-w-72 flex-col gap-1">
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]">Twoje zajęcia</h1>
+<p class="text-primary font-medium">Harmonogram i lista uczniów</p>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="mb-6">
+<label class="flex flex-col min-w-40 h-14 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-primary flex border-none bg-white dark:bg-slate-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-0 border-none bg-white dark:bg-slate-800 focus:border-none h-full placeholder:text-slate-400 px-4 rounded-l-none pl-2 text-base font-normal" placeholder="Szukaj zajęć po nazwie lub klasie..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filters -->
+<div class="flex gap-3 mb-8 overflow-x-auto pb-2 no-scrollbar">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-slate-900 px-6 font-semibold">
+                        Dzisiaj
+                    </button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-6 font-medium hover:bg-primary/10 transition-colors">
+                        Jutro
+                    </button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-6 font-medium hover:bg-primary/10 transition-colors">
+                        Wszystkie
+                    </button>
+</div>
+<!-- Classes List -->
+<div class="flex flex-col gap-6">
+<!-- Card 1 -->
+<div class="group @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center shadow-md bg-white dark:bg-slate-800 overflow-hidden hover:shadow-lg transition-shadow border border-primary/5">
+<div class="w-full @xl:w-1/3 aspect-video bg-cover bg-center" data-alt="Ilustracja do lekcji matematyki z wzorami" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDN4xBkk9x9ZhnnTCMvdZwNEdKKRukWO0sGHKHK94Qg7-fs9ZzDPXygizafqD0FmZcKzhc5nGtiLXNn0CuuKy6wMA18W9HaKs9bvOBxRpFaD5Bw52PupfXOq1nHwhG4se6HyrdI-wsbh5oYbBcCoZjawP1AtZFT4bshVxdoncPfCiCUiN0RCLHW167RDawd1yP_wPPM9Oar6YceSyq3z6VXI4Kbt19j0ASae73XQwM_Op9wjMyj-j87Yyl7c1ehR2vyDi4lzKRzhQw")'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 py-6 px-6">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight">Matematyka - Klasa 5B</h3>
+<span class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase">Aktywne</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-2">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">schedule</span>
+<p class="text-sm font-medium">08:00 - 09:30</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">location_on</span>
+<p class="text-sm font-medium" data-location="Warszawa">Sala 204</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">group</span>
+<p class="text-sm font-medium">12 uczniów zapisanych</p>
+</div>
+</div>
+<div class="flex justify-end mt-2">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-full h-10 px-6 bg-primary text-slate-900 text-sm font-bold hover:brightness-110 transition-all">
+                                        Szczegóły
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center shadow-md bg-white dark:bg-slate-800 overflow-hidden hover:shadow-lg transition-shadow border border-primary/5">
+<div class="w-full @xl:w-1/3 aspect-video bg-cover bg-center" data-alt="Książki i okulary na stole bibliotecznym" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDnGA4gJDMPkOR7v8ZEqR9nl5OpvloWLypA5oPiFzC3x_qAU-mbCVZ_yT_bh_Zcjg2BVS9FlGlZYP9IMVMBbJHXn7wQ9HHydAWkBRAwaIfk9K2NhyRS_izCm6Kdms3aLHdZEVFh6Cbyj-yuMvEUrfgdQO6QCXxFM8e5VZMa500TmeSQ2RipinE4bkIm9EL_UQmwl7-b61Ycbii3aBhtqixnZTnEQhlGHXyte05eg0FvYbMnhkgFhtfGmxpBUi73-cqPC-D0yzJH9Yc")'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 py-6 px-6">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight">Język Angielski - Klasa 3A</h3>
+<span class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase">Za 2 godziny</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-2">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">schedule</span>
+<p class="text-sm font-medium">10:45 - 12:15</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">location_on</span>
+<p class="text-sm font-medium" data-location="Kraków">Laboratorium 10</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">group</span>
+<p class="text-sm font-medium">8 uczniów zapisanych</p>
+</div>
+</div>
+<div class="flex justify-end mt-2">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-full h-10 px-6 bg-primary text-slate-900 text-sm font-bold hover:brightness-110 transition-all">
+                                        Szczegóły
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center shadow-md bg-white dark:bg-slate-800 overflow-hidden hover:shadow-lg transition-shadow border border-primary/5">
+<div class="w-full @xl:w-1/3 aspect-video bg-cover bg-center" data-alt="Probówki i sprzęt laboratoryjny" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDGQPl5zu6Gczgt1fkNTKvb-LqnawxTKltdBxVM9ySNht5Aj-OXnC6oYVr8e9lSKVDczX-aFzVhjBZRfoWJ1wLYNqjG4aA_dQa9IoHnZWo8J_l5TwnZCD_HoCKV5f4syPlN3sv0PdRxQadmlWxA7883_PCDdHW0ewx8cqYKkgbbln-H9hbKo9Rpce_eu_pHdNPnHPlgDmhM3_OIrW-4MglGGMo2tiTNBNK699167DzOh3IgPkOTWaqGWspSJUKByTb9-mxVer-Hzaw")'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 py-6 px-6">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight">Chemia - Kółko Naukowe</h3>
+<span class="bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 text-xs font-bold px-3 py-1 rounded-full uppercase">Jutro</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-2">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">schedule</span>
+<p class="text-sm font-medium">14:00 - 15:30</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">location_on</span>
+<p class="text-sm font-medium" data-location="Poznań">Pracownia Chemiczna</p>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-primary size-5">group</span>
+<p class="text-sm font-medium">15 uczniów zapisanych</p>
+</div>
+</div>
+<div class="flex justify-end mt-2">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-full h-10 px-6 bg-primary text-slate-900 text-sm font-bold hover:brightness-110 transition-all">
+                                        Szczegóły
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button for Mobile -->
+<button class="fixed bottom-8 right-8 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-slate-900 shadow-xl md:hidden">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto py-10 text-center border-t border-primary/5">
+<p class="text-slate-400 text-sm">© 2024 Portal Wolontariatu. Wszystkie prawa zastrzeżone.</p>
+</footer>
+</div>
+</div>
+</body></html>

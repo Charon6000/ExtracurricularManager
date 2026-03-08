@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<header class="flex items-center p-4 pb-2 justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary/10 text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Frekwencja</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex size-10 items-center justify-center rounded-full bg-primary/10 text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined">calendar_month</span>
+</button>
+</div>
+</header>
+<main class="flex-1">
+<div class="p-4 space-y-4">
+<div class="flex flex-col items-center justify-center py-6 bg-white dark:bg-slate-800/50 rounded-xl shadow-sm border border-primary/10">
+<div class="relative flex items-center justify-center">
+<svg class="size-48 transform -rotate-90">
+<circle class="text-slate-100 dark:text-slate-700" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.4" stroke-dashoffset="60" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-bold">88%</span>
+<span class="text-sm text-slate-500 dark:text-slate-400 font-medium">Ogółem</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-primary/10 border border-primary/20">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Obecny</p>
+<p class="text-2xl font-bold">142</p>
+<p class="text-primary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +3
+                        </p>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-red-500/10 border border-red-500/20">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Nieob.</p>
+<p class="text-2xl font-bold">12</p>
+<p class="text-red-500 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_down</span> -1
+                        </p>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-orange-500/10 border border-orange-500/20">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Spóźn.</p>
+<p class="text-2xl font-bold">4</p>
+<p class="text-orange-500 text-xs font-bold">0%</p>
+</div>
+</div>
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-lg font-bold tracking-tight">Ostatnie 4 miesiące</h3>
+<span class="text-primary text-xs font-bold">Widok roczny</span>
+</div>
+<div class="flex items-end justify-between h-32 px-4 bg-white dark:bg-slate-800/50 rounded-xl border border-primary/5 py-4">
+<div class="flex flex-col items-center gap-2 w-12">
+<div class="bg-primary/20 w-full rounded-t-md relative group h-20">
+<div class="absolute bottom-0 bg-primary w-full rounded-t-md" style="height: 85%;"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">WRZ</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-12">
+<div class="bg-primary/20 w-full rounded-t-md relative h-20">
+<div class="absolute bottom-0 bg-primary w-full rounded-t-md" style="height: 92%;"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">PAŹ</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-12">
+<div class="bg-primary/20 w-full rounded-t-md relative h-20">
+<div class="absolute bottom-0 bg-primary w-full rounded-t-md" style="height: 78%;"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">LIS</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-12">
+<div class="bg-primary/20 w-full rounded-t-md relative h-20">
+<div class="absolute bottom-0 bg-primary w-full rounded-t-md" style="height: 88%;"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">GRU</span>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold tracking-tight mb-3 px-1">Szczegóły zajęć (Dzisiaj)</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border-l-4 border-primary shadow-sm">
+<div class="flex flex-col">
+<span class="text-sm font-bold">Matematyka</span>
+<span class="text-xs text-slate-500">08:00 - 08:45</span>
+</div>
+<div class="flex items-center gap-2 bg-primary/20 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-primary uppercase">Obecny</span>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border-l-4 border-primary shadow-sm">
+<div class="flex flex-col">
+<span class="text-sm font-bold">Język Polski</span>
+<span class="text-xs text-slate-500">08:55 - 09:40</span>
+</div>
+<div class="flex items-center gap-2 bg-primary/20 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-primary uppercase">Obecny</span>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border-l-4 border-red-500 shadow-sm opacity-80">
+<div class="flex flex-col">
+<span class="text-sm font-bold">Fizyka</span>
+<span class="text-xs text-slate-500">09:50 - 10:35</span>
+</div>
+<div class="flex items-center gap-2 bg-red-500/20 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-red-500 uppercase">Nieobecny</span>
+<span class="material-symbols-outlined text-red-500 text-sm">cancel</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border-l-4 border-orange-500 shadow-sm">
+<div class="flex flex-col">
+<span class="text-sm font-bold">Historia</span>
+<span class="text-xs text-slate-500">10:45 - 11:30</span>
+</div>
+<div class="flex items-center gap-2 bg-orange-500/20 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-orange-500 uppercase">Spóźnienie</span>
+<span class="material-symbols-outlined text-orange-500 text-sm">schedule</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="h-24"></div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 pb-4 pt-2">
+<div class="flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Dziś</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="text-[10px] font-medium">Oceny</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<div class="relative">
+<span class="material-symbols-outlined">pie_chart</span>
+<div class="absolute -top-1 -right-1 size-2 bg-primary rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold">Frekwencja</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] font-medium">Wiadomości</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-[10px] font-medium">Więcej</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

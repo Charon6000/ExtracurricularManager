@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Wolontariusz V11 - Zgłoś Nieobecność</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 bg-white dark:bg-background-dark/50 backdrop-blur-md px-6 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="bg-primary p-2 rounded-lg text-background-dark">
+<span class="material-symbols-outlined block text-2xl">volunteer_activism</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Wolontariusz V11</h2>
+<p class="text-primary text-xs font-semibold uppercase tracking-wider">Panel Wolontariusza</p>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-slate-900 dark:text-slate-100 hover:bg-primary transition-colors duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col md:flex-row max-w-6xl mx-auto w-full p-4 md:p-8 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 flex flex-col gap-2">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">dashboard</span>
+<span class="font-medium">Panel główny</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-slate-900 dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined fill-1">calendar_month</span>
+<span class="font-medium">Grafik</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">mail</span>
+<span class="font-medium">Wiadomości</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">person</span>
+<span class="font-medium">Profil</span>
+</a>
+</nav>
+<div class="mt-8 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+<p class="text-xs font-bold text-primary mb-2 uppercase tracking-widest">Twoje statystyki</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold">124</span>
+<span class="text-sm text-slate-500 mb-1">godzin</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Form -->
+<section class="flex-1">
+<div class="mb-8">
+<h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-2">Zgłoś nieobecność</h1>
+<p class="text-slate-500 dark:text-slate-400">Przykro nam, że Cię nie będzie. Prosimy o informację z wyprzedzeniem, abyśmy mogli znaleźć zastępstwo.</p>
+</div>
+<div class="bg-white dark:bg-slate-900/50 rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
+<form class="space-y-8">
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">event_available</span>
+                                Wybierz datę nieobecności
+                            </label>
+<!-- Calendar Component -->
+<div class="max-w-md mx-auto bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-6">
+<button class="p-2 hover:bg-primary/10 rounded-full text-slate-600 dark:text-slate-400" type="button">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h3 class="font-bold text-lg">Październik 2023</h3>
+<button class="p-2 hover:bg-primary/10 rounded-full text-slate-600 dark:text-slate-400" type="button">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<div class="text-xs font-bold text-slate-400 py-2 uppercase">Pn</div>
+<div class="text-xs font-bold text-slate-400 py-2 uppercase">Wt</div>
+<div class="text-xs font-bold text-slate-400 py-2 uppercase">Śr</div>
+<div class="text-xs font-bold text-slate-400 py-2 uppercase">Cz</div>
+<div class="text-xs font-bold text-slate-400 py-2 uppercase">Pt</div>
+<div class="text-xs font-bold text-slate-400 py-2 uppercase">So</div>
+<div class="text-xs font-bold text-slate-400 py-2 uppercase text-red-400">Nd</div>
+<!-- Calendar Days Placeholder -->
+<div class="text-slate-300 dark:text-slate-600 py-3">28</div>
+<div class="text-slate-300 dark:text-slate-600 py-3">29</div>
+<div class="text-slate-300 dark:text-slate-600 py-3">30</div>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">1</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">2</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">3</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">4</button>
+<button class="py-3 bg-primary text-background-dark font-bold rounded-xl shadow-lg shadow-primary/20" type="button">5</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">6</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">7</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">8</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">9</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">10</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">11</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">12</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">13</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">14</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">15</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">16</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">17</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">18</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">19</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">20</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">21</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">22</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">23</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">24</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">25</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">26</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">27</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">28</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">29</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">30</button>
+<button class="py-3 hover:bg-primary/20 rounded-xl transition-all" type="button">31</button>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2" for="reason">
+<span class="material-symbols-outlined text-primary text-xl">edit_note</span>
+                                Powód nieobecności (opcjonalnie)
+                            </label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="reason" placeholder="Napisz krótko, dlaczego Cię nie będzie..." rows="4"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4 pt-4">
+<button class="w-full sm:w-auto px-8 py-4 bg-primary text-background-dark font-bold rounded-full shadow-xl shadow-primary/20 hover:scale-105 transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined">send</span>
+                                Zgłoś nieobecność
+                            </button>
+<button class="w-full sm:w-auto px-8 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold rounded-full hover:bg-slate-200 transition-all" type="button">
+                                Anuluj
+                            </button>
+</div>
+</form>
+</div>
+<!-- Info Banner -->
+<div class="mt-8 p-6 bg-primary/10 rounded-2xl border border-primary/20 flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary text-3xl">info</span>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Pamiętaj o zasadach</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Zgłoszenie nieobecności powinno nastąpić co najmniej 24 godziny przed planowaną zmianą. W nagłych przypadkach prosimy o kontakt telefoniczny z koordynatorem.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="mt-auto border-t border-primary/10 py-8 px-6 text-center text-slate-500 dark:text-slate-500 text-sm">
+<p>© 2023 Wolontariusz V11. System wspomagania wolontariatu.</p>
+</footer>
+</div>
+</div>
+</body></html>

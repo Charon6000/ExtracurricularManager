@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Generowanie Użytkownika - Panel Admina</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 py-4 lg:px-20 bg-white/50 dark:bg-black/20 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-black">
+<span class="material-symbols-outlined font-bold">admin_panel_settings</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Panel Administratora</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Użytkownicy</a>
+<a class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity" href="#">Zadania</a>
+<a class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity" href="#">Raporty</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="flex size-10 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20 text-slate-900 dark:text-slate-100 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20 text-slate-900 dark:text-slate-100 transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center py-10 px-4">
+<div class="max-w-[800px] w-full space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                            System Zarządzania Kontami
+                        </div>
+<h1 class="text-4xl font-black tracking-tight text-slate-900 dark:text-slate-100">Generowanie użytkownika</h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg">Wprowadź dane, aby utworzyć nowe konto i wysłać link aktywacyjny.</p>
+</div>
+<!-- Form Container -->
+<div class="bg-white dark:bg-white/5 border border-primary/10 rounded-xl p-6 lg:p-10 shadow-sm">
+<form class="space-y-8">
+<!-- Basic Data Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Imię</label>
+<input class="w-full rounded-xl border-primary/20 bg-background-light dark:bg-white/5 focus:border-primary focus:ring-primary h-14 px-5 transition-all outline-none" placeholder="np. Jan" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Nazwisko</label>
+<input class="w-full rounded-xl border-primary/20 bg-background-light dark:bg-white/5 focus:border-primary focus:ring-primary h-14 px-5 transition-all outline-none" placeholder="np. Kowalski" type="text"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Adres Email</label>
+<input class="w-full rounded-xl border-primary/20 bg-background-light dark:bg-white/5 focus:border-primary focus:ring-primary h-14 px-5 transition-all outline-none" placeholder="jan.kowalski@example.com" type="email"/>
+</div>
+</div>
+<!-- Role Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Rola użytkownika</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-xl border-primary/20 bg-background-light dark:bg-white/5 focus:border-primary focus:ring-primary h-14 px-5 pr-12 transition-all outline-none">
+<option disabled="" selected="" value="">Wybierz rolę...</option>
+<option value="parent">Rodzic</option>
+<option value="volunteer">Wolontariusz</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<hr class="border-primary/10"/>
+<!-- Conditional Section: Parent (Przypisz dziecko) -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">family_restroom</span>
+                                        Dla Rodzica: Przypisz dziecko
+                                    </h3>
+<span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-bold uppercase tracking-tighter">Opcjonalne</span>
+</div>
+<div class="flex flex-wrap gap-3">
+<div class="flex-1 min-w-[200px] relative">
+<input class="w-full rounded-xl border-primary/20 bg-background-light dark:bg-white/5 focus:border-primary focus:ring-primary h-14 px-5 transition-all outline-none" placeholder="Szukaj dziecka w bazie..." type="text"/>
+</div>
+<button class="bg-primary/20 hover:bg-primary/30 text-slate-900 dark:text-slate-100 font-bold px-6 h-14 rounded-xl flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined">add</span>
+                                        Dodaj do listy
+                                    </button>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<div class="flex items-center gap-2 bg-slate-100 dark:bg-white/10 px-4 py-2 rounded-full text-sm border border-primary/10">
+<span>Kasia Kowalska (ID: 1290)</span>
+<button class="text-slate-400 hover:text-red-500" type="button"><span class="material-symbols-outlined text-xs">close</span></button>
+</div>
+</div>
+</div>
+<hr class="border-primary/10"/>
+<!-- Conditional Section: Volunteer (Przypisz uczniów) -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">school</span>
+                                        Dla Wolontariusza: Przypisz uczniów
+                                    </h3>
+<span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-bold uppercase tracking-tighter">Opcjonalne</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="flex items-center gap-3 p-4 rounded-xl bg-background-light dark:bg-white/5 border border-primary/10 cursor-pointer hover:border-primary transition-all">
+<input class="rounded text-primary focus:ring-primary size-5" type="checkbox"/>
+<span class="text-sm font-medium">Grupa Poranna (8:00 - 12:00)</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-xl bg-background-light dark:bg-white/5 border border-primary/10 cursor-pointer hover:border-primary transition-all">
+<input class="rounded text-primary focus:ring-primary size-5" type="checkbox"/>
+<span class="text-sm font-medium">Grupa Popołudniowa (13:00 - 17:00)</span>
+</label>
+</div>
+</div>
+<!-- Submit Button Section -->
+<div class="pt-6">
+<button class="w-full bg-primary hover:shadow-lg hover:shadow-primary/20 text-black font-extrabold text-lg py-5 rounded-xl flex items-center justify-center gap-3 transition-all transform active:scale-[0.98]" type="submit">
+<span class="material-symbols-outlined">magic_button</span>
+                                    Wygeneruj konto i wyślij magic link
+                                </button>
+<p class="text-center text-xs text-slate-500 mt-4 px-10">
+                                    Użytkownik otrzyma wiadomość e-mail z jednorazowym odnośnikiem do aktywacji konta i ustawienia hasła.
+                                </p>
+</div>
+</form>
+</div>
+<!-- Additional Help/Info -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-white/40 dark:bg-white/5 border border-primary/5">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div class="text-sm">
+<p class="font-bold">Bezpieczeństwo</p>
+<p class="opacity-70">Wszystkie linki wygasają po 24h.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-white/40 dark:bg-white/5 border border-primary/5">
+<span class="material-symbols-outlined text-primary">history</span>
+<div class="text-sm">
+<p class="font-bold">Historia</p>
+<p class="opacity-70">Logi generowania są zapisywane.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-white/40 dark:bg-white/5 border border-primary/5">
+<span class="material-symbols-outlined text-primary">mail</span>
+<div class="text-sm">
+<p class="font-bold">Powiadomienie</p>
+<p class="opacity-70">Admin otrzyma potwierdzenie wysyłki.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="py-10 px-6 flex justify-center border-t border-primary/10 mt-10">
+<p class="text-sm opacity-50 font-medium">© 2024 System Generowania Kont Użytkowników. Wszystkie prawa zastrzeżone.</p>
+</footer>
+</div>
+</div>
+</body></html>

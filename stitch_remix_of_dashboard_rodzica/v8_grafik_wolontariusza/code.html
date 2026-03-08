@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 bg-background-light dark:bg-background-dark px-6 md:px-20 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="bg-primary text-background-dark p-1.5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined font-bold">volunteer_activism</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight">Grafik wolontariusza</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Zdjęcie profilowe uśmiechniętego wolontariusza" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBlHc6es7AgQJA2fP-q5IvtDAoheAN8MedavNtR7PMD8NsL5WIVKe_Sx2ngnjZNNcdn-Bqfm5Raw8nFx9htOho3lmp7J97Q9U1u-TDwzh1jqK4rj8RVuOMXUnYxgz_FEIbL3X9ySaq5J4BGufbMOSib6Ms6C9JeQ9ic2M-riaodyiIFNrdx3fEv81DKODqVE_26dW6Mzk2rlB5b82Im9MLC5ZlGyo8Aqc02X7ocdQUJDjMm87F_lyVJzIHEFiKbLokBjTcGOQQRkUk");'>
+</div>
+</div>
+</header>
+<main class="flex flex-1 flex-col md:flex-row max-w-7xl mx-auto w-full p-4 md:p-8 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 flex flex-col gap-6">
+<div class="flex items-center gap-4 bg-primary/5 p-4 rounded-xl">
+<div class="h-12 w-12 rounded-full bg-cover bg-center" data-alt="Portret Jana Kowalskiego" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvZ8_Xo6nUPxbwDT3Qlo4hNt7s_ue2lD0lHE8XeT6SyTz-qiibTSrqWLC9vN3hVUZ-756Xhh2BwtkNMWQAXcsqnIwGMoUWSbIMgL_nHJoyd6v7dtod9q3tke6h53P1EpRgUk2YKhYUtgGxf1L8LCapiUBKO7E2EjNamEporhEVw_hCOjF9L2mNrzaj5W6sBfXU6KEYTz4Pp-gNxisFGMA5404IOtUgRG4KEW_zhSup4mvOY3dVCRB5bAloSNT4VBBXvSi1NbM5-3g");'></div>
+<div>
+<h1 class="text-base font-bold">Jan Kowalski</h1>
+<p class="text-primary text-xs font-medium">Wolontariusz od 2022</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full bg-primary text-background-dark font-bold shadow-lg shadow-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Mój Grafik</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Moje Zadania</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Mój Profil</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Ustawienia</span>
+</a>
+</nav>
+<div class="mt-4 p-4 rounded-xl border-2 border-dashed border-primary/20 flex flex-col gap-3">
+<p class="text-sm font-medium opacity-80">Statystyki tygodnia</p>
+<div class="flex justify-between items-end">
+<span class="text-2xl font-bold">18h</span>
+<span class="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full">+2h vs zeszły tydz.</span>
+</div>
+</div>
+</aside>
+<!-- Calendar View Content -->
+<section class="flex-1 flex flex-col gap-6">
+<!-- View Selector & Navigation -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex bg-primary/5 p-1 rounded-full w-full md:w-auto">
+<button class="flex-1 md:w-24 py-2 px-4 rounded-full text-sm font-medium hover:bg-primary/10 transition-colors">Dzień</button>
+<button class="flex-1 md:w-24 py-2 px-4 rounded-full text-sm font-bold bg-primary text-background-dark shadow-md">Tydzień</button>
+<button class="flex-1 md:w-24 py-2 px-4 rounded-full text-sm font-medium hover:bg-primary/10 transition-colors">Miesiąc</button>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<h3 class="text-base font-bold whitespace-nowrap">16 - 22 Października 2023</h3>
+<button class="p-2 rounded-full hover:bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<button class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold border border-primary/20">Dzisiaj</button>
+</div>
+</div>
+<!-- Weekly Grid -->
+<div class="bg-white dark:bg-slate-900/50 rounded-xl overflow-hidden shadow-sm border border-primary/10">
+<div class="grid grid-cols-8 border-b border-primary/10">
+<div class="p-4 border-r border-primary/10 bg-primary/5"></div>
+<div class="p-4 text-center border-r border-primary/10">
+<p class="text-xs font-bold uppercase opacity-50">Pon</p>
+<p class="text-lg font-bold">16</p>
+</div>
+<div class="p-4 text-center border-r border-primary/10">
+<p class="text-xs font-bold uppercase opacity-50">Wt</p>
+<p class="text-lg font-bold">17</p>
+</div>
+<div class="p-4 text-center border-r border-primary/10 bg-primary/10">
+<p class="text-xs font-bold uppercase text-primary">Śr</p>
+<p class="text-lg font-bold text-primary">18</p>
+</div>
+<div class="p-4 text-center border-r border-primary/10">
+<p class="text-xs font-bold uppercase opacity-50">Czw</p>
+<p class="text-lg font-bold">19</p>
+</div>
+<div class="p-4 text-center border-r border-primary/10">
+<p class="text-xs font-bold uppercase opacity-50">Pt</p>
+<p class="text-lg font-bold">20</p>
+</div>
+<div class="p-4 text-center border-r border-primary/10">
+<p class="text-xs font-bold uppercase opacity-50">Sob</p>
+<p class="text-lg font-bold">21</p>
+</div>
+<div class="p-4 text-center">
+<p class="text-xs font-bold uppercase opacity-50">Ndz</p>
+<p class="text-lg font-bold">22</p>
+</div>
+</div>
+<!-- Calendar Rows (Time Slots) -->
+<div class="grid grid-cols-8 h-[600px] overflow-y-auto">
+<!-- Time Column -->
+<div class="col-span-1 border-r border-primary/10 flex flex-col bg-primary/5">
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">08:00</div>
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">10:00</div>
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">12:00</div>
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">14:00</div>
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">16:00</div>
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">18:00</div>
+<div class="h-20 border-b border-primary/5 p-2 text-right text-[10px] font-bold opacity-40">20:00</div>
+</div>
+<!-- Days Columns -->
+<!-- Poniedziałek -->
+<div class="col-span-1 border-r border-primary/10 relative">
+<div class="absolute inset-x-1 top-[20px] h-[100px] bg-primary/20 rounded-lg p-2 border-l-4 border-primary">
+<p class="text-[10px] font-bold text-slate-900 dark:text-slate-100 leading-tight">Zbiórka żywności</p>
+<p class="text-[9px] opacity-70">08:30 - 11:00</p>
+</div>
+</div>
+<!-- Wtorek -->
+<div class="col-span-1 border-r border-primary/10 relative">
+<div class="absolute inset-x-1 top-[140px] h-[140px] bg-primary text-background-dark rounded-lg p-2 shadow-md">
+<p class="text-[10px] font-bold leading-tight">Warsztaty IT dla seniorów</p>
+<p class="text-[9px] font-medium">11:30 - 15:00</p>
+<div class="mt-2 flex -space-x-2">
+<div class="h-4 w-4 rounded-full bg-slate-200 border border-primary"></div>
+<div class="h-4 w-4 rounded-full bg-slate-300 border border-primary"></div>
+</div>
+</div>
+</div>
+<!-- Środa (Today) -->
+<div class="col-span-1 border-r border-primary/10 relative bg-primary/5">
+<div class="absolute top-[220px] w-full border-t-2 border-primary z-10 flex items-center">
+<div class="h-2 w-2 rounded-full bg-primary -ml-1"></div>
+</div>
+<div class="absolute inset-x-1 top-[240px] h-[80px] bg-primary/20 rounded-lg p-2 border-l-4 border-primary">
+<p class="text-[10px] font-bold leading-tight">Dyżur w biurze</p>
+<p class="text-[9px] opacity-70">14:00 - 16:00</p>
+</div>
+</div>
+<!-- Czwartek -->
+<div class="col-span-1 border-r border-primary/10 relative"></div>
+<!-- Piątek -->
+<div class="col-span-1 border-r border-primary/10 relative">
+<div class="absolute inset-x-1 top-[80px] h-[160px] bg-primary/20 rounded-lg p-2 border-l-4 border-primary">
+<p class="text-[10px] font-bold leading-tight">Pomoc w schronisku</p>
+<p class="text-[9px] opacity-70">10:00 - 14:00</p>
+</div>
+</div>
+<!-- Sobota -->
+<div class="col-span-1 border-r border-primary/10 relative">
+<div class="absolute inset-x-1 top-[20px] h-[300px] bg-slate-500/10 rounded-lg p-2 border-l-4 border-slate-500/40">
+<p class="text-[10px] font-bold opacity-50">Wydarzenie specjalne: Eko-spacer</p>
+<p class="text-[9px] opacity-40">08:30 - 16:00</p>
+</div>
+</div>
+<!-- Niedziela -->
+<div class="col-span-1 relative"></div>
+</div>
+</div>
+<!-- Footer Summary -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-primary/5 p-4 rounded-xl flex items-center gap-4">
+<div class="bg-primary rounded-full p-2 text-background-dark">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div>
+<p class="text-xs opacity-70 uppercase font-bold tracking-wider">Nadchodzące zadania</p>
+<p class="text-xl font-bold">4 zaplanowane</p>
+</div>
+</div>
+<div class="bg-primary/5 p-4 rounded-xl flex items-center gap-4">
+<div class="bg-primary rounded-full p-2 text-background-dark">
+<span class="material-symbols-outlined">alarm</span>
+</div>
+<div>
+<p class="text-xs opacity-70 uppercase font-bold tracking-wider">Następna zmiana</p>
+<p class="text-lg font-bold">Jutro, 10:00</p>
+</div>
+</div>
+<button class="bg-primary text-background-dark font-bold rounded-xl p-4 flex items-center justify-center gap-2 hover:brightness-105 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add_box</span>
+                        Zgłoś nową dyspozycyjność
+                    </button>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body></html>

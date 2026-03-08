@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec37",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102213",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Szczegóły zajęć</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Main Container -->
+<div class="flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 md:px-10 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-2xl">menu_book</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">Szczegóły zajęć</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-slate-900 dark:text-slate-100 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+</header>
+<main class="flex-1 max-w-5xl mx-auto w-full p-4 md:p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div class="space-y-2">
+<div class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider">Warsztaty</div>
+<h1 class="text-slate-900 dark:text-slate-100 text-3xl md:text-4xl font-extrabold tracking-tight">Warsztaty Matematyczne: Geometria</h1>
+<p class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">analytics</span>
+                        Panel koordynatora • Zarządzanie lekcją i frekwencją
+                    </p>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold rounded-xl hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                        Edytuj
+                    </button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 bg-primary text-slate-900 font-bold rounded-xl hover:brightness-110 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">qr_code_2</span>
+                        Generuj QR
+                    </button>
+</div>
+</div>
+<!-- Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Data Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-4">
+<div class="size-12 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium">Data i godzina</p>
+<p class="text-sm font-bold">15 Października 2023, 16:00</p>
+</div>
+</div>
+<!-- Volunteer Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-4">
+<div class="size-12 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium">Wolontariusz</p>
+<p class="text-sm font-bold">Anna Kowalska</p>
+</div>
+</div>
+<!-- Location Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-4">
+<div class="size-12 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium">Lokalizacja</p>
+<p class="text-sm font-bold">Sala konferencyjna A1</p>
+</div>
+</div>
+</div>
+<!-- Students List Section -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-primary/10 flex justify-between items-center">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+                        Lista uczniów i frekwencja
+                    </h3>
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-medium">12 uczniów</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Uczeń</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Status frekwencji</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Akcje</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Student 1 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center text-xs font-bold">MK</div>
+<p class="text-sm font-semibold">Michał Kwiatkowski</p>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">#ED-2023-01</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                            Obecny
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Student 2 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center text-xs font-bold">ZN</div>
+<p class="text-sm font-semibold">Zofia Nowak</p>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">#ED-2023-14</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-sm">cancel</span>
+                                            Nieobecny
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Student 3 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center text-xs font-bold">JW</div>
+<p class="text-sm font-semibold">Jan Wiśniewski</p>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">#ED-2023-08</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                                            Spóźniony
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Student 4 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center text-xs font-bold">AK</div>
+<p class="text-sm font-semibold">Adam Kowalczyk</p>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">#ED-2023-22</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                            Obecny
+                                        </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 flex justify-center">
+<button class="text-primary text-sm font-bold hover:underline">Pokaż wszystkich uczniów (12)</button>
+</div>
+</div>
+<!-- Summary Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+<div class="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+<h4 class="font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Statystyki lekcji
+                    </h4>
+<div class="flex justify-between items-center">
+<div class="text-center px-4">
+<p class="text-2xl font-black text-primary">85%</p>
+<p class="text-xs text-slate-500 font-medium">Frekwencja</p>
+</div>
+<div class="h-10 w-px bg-primary/20"></div>
+<div class="text-center px-4">
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">10</p>
+<p class="text-xs text-slate-500 font-medium">Obecnych</p>
+</div>
+<div class="h-10 w-px bg-primary/20"></div>
+<div class="text-center px-4">
+<p class="text-2xl font-black text-slate-900 dark:text-slate-100">2</p>
+<p class="text-xs text-slate-500 font-medium">Nieobecnych</p>
+</div>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-2xl h-40">
+<div class="absolute inset-0 bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-4xl">map</span>
+<p class="absolute bottom-4 left-4 text-xs font-bold bg-white dark:bg-slate-900 px-2 py-1 rounded">Kliknij aby zobaczyć mapę</p>
+</div>
+<img alt="Mapa lokalizacji" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-60" data-alt="Map showing conference room location in the city" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfkk5H3pGVJyL4shiOqL0QMaBHYcRCh1z4CIjowxch_nE7YQbTxInHFuE1igRa0lZizgix7i4QkL02kjJTnlM-hKMtDMGfLGBtLMe1mAZ88SUkp80A4CTXgSBEdkKHkbhzK-fWhFNgrM3Cb75JqHUgE_vODcFXLZEHOPSZCKXwT8aZU0yURnbPHwfyjMjDJauUTqgAr6W-l5Q0KVMySMgw-STCvNPzGp2JAbeFDILuwuuY-_dKmUWzD4tO-xYwKr4Yf2zBgfUtzIM"/>
+</div>
+</div>
+</main>
+<!-- Footer Navigation (Mobile Style) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-t border-primary/10 p-4 flex justify-around items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Panel</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-bold">Kalendarz</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Ludzie</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Ustawienia</span>
+</button>
+</nav>
+</div>
+</div>
+</body></html>

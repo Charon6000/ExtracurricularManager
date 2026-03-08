@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-primary/10 flex flex-col p-6 gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined text-3xl">shield_person</span>
+</div>
+<div>
+<h2 class="text-lg font-bold leading-tight">Superadmin</h2>
+<p class="text-xs text-primary font-semibold">A16 DASHBOARD</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-medium">Panel główny</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-slate-900 dark:text-white group" href="#">
+<span class="material-symbols-outlined text-primary">campaign</span>
+<span class="font-semibold">Ogłoszenia</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">group</span>
+<span class="font-medium">Użytkownicy</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">bar_chart</span>
+<span class="font-medium">Statystyki</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">settings</span>
+<span class="font-medium">Ustawienia</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Header -->
+<header class="h-20 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border-b border-primary/10 px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-2 text-slate-500">
+<span>Zasoby</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">Nowe ogłoszenie indywidualne</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-primary/10">
+<div class="text-right">
+<p class="text-sm font-bold leading-none">Jan Kowalski</p>
+<p class="text-xs text-primary font-medium">Administrator</p>
+</div>
+<div class="size-10 rounded-full bg-primary/20 bg-cover bg-center border-2 border-primary/30" data-alt="Avatar administratora systemu" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARN-ufmjHxnNN-IxdvvUtvxaZSm-G2p3Q_LliUYfmw5yioMHNLOPEhxXCAZoTuylJMddiXOhqqlzZRtI4gm8xaNc3E76V0DoFpvEKneQB_MgukqFVqh-NclXNkl7eGvTlT7H0bLQUUhTMGuC32xS9BRoFwz8HTYS48VwDvz5QimKcmVmhoaLmaUGBtSECxtyRtxpeCHW0b9FGgaSoYPasaWbUIS0Lg-NPQ_VhighyrEp2VEfKsnsdymKGoJye_DNImMvBCNs3POq4')"></div>
+</div>
+</div>
+</header>
+<!-- Page Body -->
+<div class="p-8 max-w-4xl mx-auto w-full">
+<div class="mb-8">
+<h1 class="text-3xl font-black tracking-tight mb-2">Wyślij ogłoszenie</h1>
+<p class="text-slate-500 dark:text-slate-400">Komunikat zostanie dostarczony bezpośrednio do wybranych użytkowników platformy.</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-primary/10 shadow-sm space-y-8">
+<!-- Search User Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<label class="text-sm font-bold uppercase tracking-wider text-slate-500">Adresat wiadomości</label>
+<span class="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded-full uppercase">Wymagane</span>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-xl transition-all outline-none text-lg" placeholder="Wyszukaj użytkownika (Imię, nazwisko lub ID...)" type="text"/>
+</div>
+<!-- Selected Users Preview (Mockup) -->
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-2 rounded-full">
+<div class="size-6 rounded-full bg-primary/30 text-[10px] flex items-center justify-center font-bold">AK</div>
+<span class="text-sm font-medium">Anna Kowalska (ID: 4821)</span>
+<button class="material-symbols-outlined text-sm text-slate-400 hover:text-red-500">close</button>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-2 rounded-full">
+<div class="size-6 rounded-full bg-primary/30 text-[10px] flex items-center justify-center font-bold">MN</div>
+<span class="text-sm font-medium">Marek Nowak (ID: 9912)</span>
+<button class="material-symbols-outlined text-sm text-slate-400 hover:text-red-500">close</button>
+</div>
+</div>
+</div>
+<!-- Message Body Section -->
+<div class="space-y-4">
+<label class="text-sm font-bold uppercase tracking-wider text-slate-500 block">Treść ogłoszenia</label>
+<div class="relative">
+<textarea class="w-full p-4 bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-xl transition-all outline-none resize-none text-lg leading-relaxed" placeholder="Wpisz treść ogłoszenia..." rows="8"></textarea>
+<!-- Formatting Tools -->
+<div class="absolute bottom-4 right-4 flex items-center gap-2 text-slate-400">
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined">format_bold</span>
+</button>
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-primary/5">
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative">
+<input checked="" class="peer hidden" type="checkbox"/>
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-700 peer-checked:bg-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg scale-0 peer-checked:scale-100 transition-transform">check</span>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300">Powiadomienie Push</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative">
+<input class="peer hidden" type="checkbox"/>
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-700 peer-checked:bg-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg scale-0 peer-checked:scale-100 transition-transform">check</span>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300">Wyślij również E-mail</span>
+</label>
+</div>
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-8 py-4 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold transition-colors">
+                                Anuluj
+                            </button>
+<button class="flex-1 sm:flex-none bg-primary hover:bg-primary/90 text-slate-900 px-10 py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">send</span>
+                                Wyślij ogłoszenie
+                            </button>
+</div>
+</div>
+</div>
+<!-- Informational Alert -->
+<div class="mt-8 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 flex items-start gap-4">
+<span class="material-symbols-outlined text-blue-500">info</span>
+<p class="text-sm text-blue-700 dark:text-blue-300">
+                        Pamiętaj, że ogłoszenia indywidualne są widoczne tylko dla wybranych adresatów w ich panelu klienta. Wiadomość zostanie zarchiwizowana w sekcji "Wysłane".
+                    </p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

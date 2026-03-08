@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Superadmin A12 - Generator Grafiku AI</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 md:px-20 py-4 bg-white dark:bg-slate-900">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-slate-900">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Superadmin A12</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary" href="#">Generator</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Baza Danych</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Ustawienia</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden lg:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-slate-100 dark:bg-slate-800">
+<div class="text-slate-500 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm px-2" placeholder="Szukaj..." value=""/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold">Admin Jan</p>
+<p class="text-[10px] text-slate-500">System AI Active</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Avatar administratora systemu" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxeOWbgph-BoFS4l0Od6ky8hxOy34nBqu2u0NrdFIyVAoz5eFEKvemnbxeJgSml7CFJmUNnj-13lLnbI2gcD-Uewdws82MCpUEfRlLyTEbDFIwA9TfpWAJpjpDNXdZmX_Ot9m9KfIDkqsUlhOWxEfeZfyk9mnlswtRNEoDH0hWQtVuSuMNhgOz9F7i2mvZMvpHQdul7TQHckLJnUsEMG6bliX1VL7TVLsFtl3IswMV_41eD4uuwFVNlZNODO0Mmd7tC5UGwyz0UV4");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col max-w-[1200px] mx-auto w-full p-4 md:p-10 gap-8">
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+<span>Sztuczna Inteligencja</span>
+</div>
+<h1 class="text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">Generator Grafiku AI</h1>
+<p class="text-slate-600 dark:text-slate-400 max-w-xl">Zoptymalizuj dopasowanie wolontariuszy do uczniów. Nasz algorytm bierze pod uwagę dostępność, lokalizację oraz preferencje edukacyjne.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-slate-900 px-8 py-4 rounded-xl font-bold flex items-center gap-3 shadow-lg shadow-primary/20 transition-all transform hover:scale-105">
+<span class="material-symbols-outlined">bolt</span>
+                        Generuj Nowy Grafik
+                    </button>
+</section>
+<div class="flex border-b border-slate-200 dark:border-slate-800 gap-8 overflow-x-auto no-scrollbar">
+<a class="flex items-center gap-2 border-b-2 border-primary text-slate-900 dark:text-white pb-4 px-2" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm font-bold whitespace-nowrap">Uczestnicy i Wolontariusze</span>
+</a>
+<a class="flex items-center gap-2 border-b-2 border-transparent text-slate-500 pb-4 px-2 hover:text-slate-700" href="#">
+<span class="material-symbols-outlined text-xl">settings_input_component</span>
+<span class="text-sm font-bold whitespace-nowrap">Parametry Algorytmu</span>
+</a>
+<a class="flex items-center gap-2 border-b-2 border-transparent text-slate-500 pb-4 px-2 hover:text-slate-700" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="text-sm font-bold whitespace-nowrap">Historia Generowań</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold">Aktywni Uczestnicy</h3>
+<div class="flex gap-2">
+<button class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-600 hover:text-primary">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-600 hover:text-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-xl border border-slate-50 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-primary/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">AM</div>
+<div>
+<p class="font-bold">Adam Michalski</p>
+<p class="text-xs text-slate-500">Uczeń • Matematyka • Poznań</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-[10px] uppercase font-bold text-slate-400">Preferencja</span>
+<span class="text-xs font-medium text-slate-700 dark:text-slate-300">Stały wolontariusz</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">more_vert</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl border border-slate-50 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-primary/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold">KN</div>
+<div>
+<p class="font-bold">Katarzyna Nowak</p>
+<p class="text-xs text-slate-500">Wolontariusz • J. Angielski • Zdalnie</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-[10px] uppercase font-bold text-slate-400">Status</span>
+<span class="text-xs font-medium text-primary">Dostępna (12h/tydz)</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">more_vert</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl border border-slate-50 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-primary/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold">TK</div>
+<div>
+<p class="font-bold">Tomasz Kowalski</p>
+<p class="text-xs text-slate-500">Uczeń • Fizyka • Warszawa</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-[10px] uppercase font-bold text-slate-400">Priorytet</span>
+<span class="text-xs font-medium text-orange-500">Wysoki</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary">more_vert</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm">
+<h3 class="text-xl font-bold mb-6">Podgląd proponowanego grafiku</h3>
+<div class="grid grid-cols-7 gap-2 mb-4">
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Pon</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Wt</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Śr</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Czw</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Pt</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Sob</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase">Nie</div>
+</div>
+<div class="space-y-3">
+<div class="flex gap-4 items-center bg-primary/10 p-3 rounded-lg border-l-4 border-primary">
+<span class="text-xs font-bold text-slate-500 min-w-[40px]">09:00</span>
+<div class="flex-1">
+<p class="text-sm font-bold">Matematyka: Adam M. + Katarzyna N.</p>
+<p class="text-[11px] text-slate-600">Dopasowanie: 98% (Preferencja stałego wolontariusza zachowana)</p>
+</div>
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<div class="flex gap-4 items-center bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border-l-4 border-slate-300">
+<span class="text-xs font-bold text-slate-500 min-w-[40px]">11:30</span>
+<div class="flex-1">
+<p class="text-sm font-bold">Fizyka: Tomasz K. + Marek W.</p>
+<p class="text-[11px] text-slate-600">Dopasowanie: 85% (Lokalizacja: Warszawa Śródmieście)</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">pending</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm">
+<h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                                Parametry AI
+                            </h3>
+<div class="space-y-6">
+<div class="space-y-3">
+<label class="text-sm font-bold flex justify-between">
+<span>Priorytet stałego wolontariusza</span>
+<span class="text-primary">Wysoki</span>
+</label>
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<p class="text-[11px] text-slate-500 leading-relaxed">Algorytm będzie starał się przypisać tych samych wolontariuszy do uczniów co w poprzednim cyklu.</p>
+</div>
+<div class="space-y-3">
+<label class="text-sm font-bold">Optymalizacja dojazdu</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 text-xs font-bold border-2 border-primary bg-primary/10 text-slate-900 rounded-lg">Minimalny czas</button>
+<button class="py-2 px-3 text-xs font-bold border-2 border-slate-200 dark:border-slate-800 text-slate-500 rounded-lg hover:border-primary/50">Zdalne pierwsze</button>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-bold">Uwzględnij urlopy</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-bold">Balans obciążenia</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-slate-900 dark:bg-slate-800 text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">save</span>
+                                    Zapisz parametry
+                                </button>
+</div>
+</div>
+<div class="bg-gradient-to-br from-primary to-green-500 rounded-xl p-6 text-slate-900 shadow-lg">
+<h4 class="font-bold text-lg mb-2">Szybka Statystyka</h4>
+<div class="space-y-4 mt-4">
+<div class="bg-white/20 p-3 rounded-lg flex justify-between items-center">
+<span class="text-xs font-medium">Wolne sloty</span>
+<span class="text-lg font-black">12</span>
+</div>
+<div class="bg-white/20 p-3 rounded-lg flex justify-between items-center">
+<span class="text-xs font-medium">Oczekiwanie</span>
+<span class="text-lg font-black">4</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-10 px-20 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-sm text-slate-400">© 2024 Superadmin A12 AI. System wspomagany przez inteligentne algorytmy przydziału.</p>
+</footer>
+</div>
+</div>
+</body></html>

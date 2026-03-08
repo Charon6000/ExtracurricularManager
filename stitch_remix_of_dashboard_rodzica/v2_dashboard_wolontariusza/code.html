@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec37",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102213",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>Portal Wolontariusza - Dashboard</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex flex-col h-full grow">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 lg:px-20">
+<div class="flex items-center gap-4">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-slate-900">
+<span class="material-symbols-outlined">volunteer_activism</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Portal Wolontariusza</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-4 mr-6">
+<a class="text-sm font-semibold text-primary" href="#">Dashboard</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Uczniowie</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Ogłoszenia</a>
+</div>
+<button class="flex items-center justify-center rounded-full size-10 bg-slate-100 dark:bg-slate-800 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">notifications</span>
+</button>
+<div class="size-10 rounded-full bg-primary/30 overflow-hidden border-2 border-primary" data-alt="Zdjęcie profilowe wolontariusza Marka">
+<img alt="Marek Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQIMF6vPPdurngPe00yifwtlIxVhqLmAISJPPt0HmXZVvg1CXroKGv0Cyi0_oBhh29pzDZxbxvtpc6ziKvsdTYhBepXM6_y8DkwTK4J038Eg9CGjXyky9XSDKdCAC0w_Zx_OVYB01NgW4BMnc7xfLx4TgIK373go765Kxc9q4kq7khKTzxw3kNV-nzWrizOxRavDEbtiYiq-_zR3mteGR4kc4gbYfWDPc_i3UuD0p0LOe18tt9cI9ppnO4X1SqtcIe7yXElWs02Eo"/>
+</div>
+</div>
+</header>
+<main class="flex flex-col lg:flex-row gap-8 px-6 py-8 lg:px-20 max-w-[1440px] mx-auto w-full">
+<!-- Left Column: Welcome & Daily Schedule -->
+<div class="flex-1 flex flex-col gap-8">
+<section>
+<div class="mb-2">
+<p class="text-primary font-bold text-sm uppercase tracking-widest">Witaj ponownie</p>
+<h1 class="text-4xl font-black tracking-tight">Cześć, Marek! 👋</h1>
+</div>
+<p class="text-slate-600 dark:text-slate-400">Masz dzisiaj 3 zaplanowane lekcje. Powodzenia!</p>
+</section>
+<!-- Quick Actions -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<button class="flex items-center gap-4 p-4 bg-primary text-slate-900 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-3xl">qr_code_scanner</span>
+<div class="text-left">
+<p class="text-lg">Skanuj QR</p>
+<p class="text-xs font-medium opacity-80">Szybka obecność ucznia</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl font-bold hover:border-primary transition-all">
+<span class="material-symbols-outlined text-3xl text-primary">add_circle</span>
+<div class="text-left">
+<p class="text-lg">Nowy raport</p>
+<p class="text-xs font-medium text-slate-500">Podsumuj dzisiejsze zajęcia</p>
+</div>
+</button>
+</div>
+<!-- Today's Classes -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h2 class="text-xl font-bold tracking-tight">Twoje dzisiejsze zajęcia</h2>
+<span class="text-sm font-medium text-primary cursor-pointer hover:underline">Zobacz cały grafik</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Class Card 1 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 rounded-xl border-l-4 border-primary shadow-sm">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 text-primary size-12 rounded-lg flex items-center justify-center font-bold">
+                                    14:00
+                                </div>
+<div>
+<p class="font-bold">Matematyka - Rozszerzenie</p>
+<p class="text-sm text-slate-500">Uczeń: Adam Nowak • Sala 204</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-bold hover:bg-primary hover:text-slate-900 transition-colors">
+                                OBECNOŚĆ
+                            </button>
+</div>
+<!-- Class Card 2 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 rounded-xl border-l-4 border-primary/40 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="bg-slate-100 dark:bg-slate-800 text-slate-500 size-12 rounded-lg flex items-center justify-center font-bold">
+                                    15:45
+                                </div>
+<div>
+<p class="font-bold">Język Angielski - Podstawy</p>
+<p class="text-sm text-slate-500">Uczeń: Zosia Kowalska • Online</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-bold hover:bg-primary hover:text-slate-900 transition-colors">
+                                OBECNOŚĆ
+                            </button>
+</div>
+<!-- Class Card 3 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 rounded-xl border-l-4 border-primary/40 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="bg-slate-100 dark:bg-slate-800 text-slate-500 size-12 rounded-lg flex items-center justify-center font-bold">
+                                    17:30
+                                </div>
+<div>
+<p class="font-bold">Fizyka - Powtórka maturalna</p>
+<p class="text-sm text-slate-500">Uczeń: Marek Wiśniewski • Sala 102</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-bold hover:bg-primary hover:text-slate-900 transition-colors">
+                                OBECNOŚĆ
+                            </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Students & Announcements -->
+<div class="w-full lg:w-80 flex flex-col gap-8">
+<!-- Assigned Students -->
+<section class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-lg">Przypisani uczniowie</h3>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer">group</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200" data-alt="Avatar ucznia Adam Nowak">
+<img alt="Adam" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCB32Ly_xcFBqiqLx3iEp24bzDtD3H0EdMxFiu4AZlnOGqqQxBlUrreOWaSsSl1Esh8R4lZmxF6NhSraDlQ-9-c_hcc_FVHoHQwOV3fP7w-SZKxhrHhmW1AYyyZ_ITNJlpvN7NKo9Dmxn-bKFTDpJntQ1gUWMo1YirIdsUyFKCR22Nkp0bbTadInpmEIf3OKDV_LxK38mrKyKgX74sytoN5eyp2hxgHqlLzilGMW3MnZzIbY_BAuNX21MtlW9SJ8QprGmvD_VjeDY"/>
+</div>
+<div>
+<p class="text-sm font-bold leading-none">Adam Nowak</p>
+<p class="text-xs text-slate-500">Klasa 8, Matematyka</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200" data-alt="Avatar uczennicy Zosia Kowalska">
+<img alt="Zosia" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEVgLKderePzTwW_mkAxV8gQzsR4apMvq2Zxx8Ons5v99j5k3SzTkKtbIbENg8RwUGzIwnaOLVGxbNhzIrH5iVM1_EhC3AKxR_X9x839p6AKhFxg1czua8jArqZ1UlYXdVNnhYZWAkYjtzmw1fX1h1sBRP_Mm-lwt6Ye8U3AuQ9DIzMOgGudpwzfhdGcvRmlvUzlq1eqf-5QKFputU-Q2lf4rrpDrqES4CRILMZhTQdqDhrPi-22kDaHZ2IVWa8s4FQzaTYH1B5B4"/>
+</div>
+<div>
+<p class="text-sm font-bold leading-none">Zosia Kowalska</p>
+<p class="text-xs text-slate-500">Klasa 6, Angielski</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200" data-alt="Avatar ucznia Marek Wiśniewski">
+<img alt="Marek" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE6WMCqc9ncHUBUJrTfFwXqQl9-mD7sIjnkup-NtO6lmhJaGOVmqEUGClRgqaEIzse3simdlATzA4Wu5rzocRIx9c8EW81Vs_Q9anRnZ4i_FiQ2jYfQoTjH6ZC9hTsfCjSb_3je84ZOd8p6mA2lL4pWW1E9M9L_8yLrXJ-46IMCSXLdVmRdHol2eYfVG9rw001UH_4GdDeP3yJlRWFpO4MiJrWVLCkUiEtMOzBi-jKNo4EADDMBwhfQE-BIAHpzUTYGo89ufzjiXg"/>
+</div>
+<div>
+<p class="text-sm font-bold leading-none">Marek Wiśniewski</p>
+<p class="text-xs text-slate-500">Klasa 1 LO, Fizyka</p>
+</div>
+</div>
+<button class="w-full py-2 mt-2 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-500 hover:border-primary hover:text-primary transition-colors">
+                            ZOBACZ WSZYSTKICH
+                        </button>
+</div>
+</section>
+<!-- Latest Announcements -->
+<section class="flex flex-col gap-4">
+<h3 class="font-bold text-lg px-2">Ostatnie ogłoszenia</h3>
+<div class="flex flex-col gap-3">
+<div class="p-4 bg-primary/10 rounded-xl border border-primary/20">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg">campaign</span>
+<span class="text-[10px] font-bold uppercase text-primary">Systemowe</span>
+</div>
+<p class="text-sm font-bold mb-1">Przerwa techniczna portalu</p>
+<p class="text-xs text-slate-600 dark:text-slate-400">Dzisiaj w godzinach 23:00 - 01:00 portal będzie niedostępny.</p>
+</div>
+<div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-blue-500 text-lg">event</span>
+<span class="text-[10px] font-bold uppercase text-blue-500">Wydarzenie</span>
+</div>
+<p class="text-sm font-bold mb-1">Szkolenie: Integracja</p>
+<p class="text-xs text-slate-600 dark:text-slate-400">Zapraszamy na warsztaty w najbliższy piątek o 18:00.</p>
+</div>
+</div>
+</section>
+<!-- Status Card -->
+<div class="mt-auto p-4 bg-slate-900 rounded-2xl text-white">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Twój staż</p>
+<p class="text-2xl font-black text-primary">248 h</p>
+</div>
+<span class="material-symbols-outlined text-primary">military_tech</span>
+</div>
+<div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden mb-2">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+<p class="text-[10px] text-slate-400">Brakuje 52h do odznaki "Super Wolontariusz"</p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

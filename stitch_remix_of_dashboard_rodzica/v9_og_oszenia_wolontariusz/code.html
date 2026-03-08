@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Panel Wolontariusza - Ogłoszenia</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header / Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-10 py-4 bg-white dark:bg-slate-900/50 sticky top-0 z-10 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="bg-primary p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-900">campaign</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">Ogłoszenia</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full bg-slate-100 dark:bg-slate-800">
+<div class="text-slate-500 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 h-full placeholder:text-slate-500 px-3 text-sm" placeholder="Szukaj ogłoszeń..." value=""/>
+</div>
+</label>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined">tune</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="Avatar profilowy wolontariusza" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVeRdJ3cNfZ6dhmDeOSJNB-xGklXByx_iD1fxE8OvjgJ6znq01c6q6xPtHapk2I-B_7y7hYq0doGF9zY9wK_hX-8AIerPmM72PQ-ZHOJnrRsSQZMBfIbc3pAGBnppblLe5QM4ot4We0HBgFZoEC-2dAjVJ91t19TzROc7UO4EpyoS9W4ElfibQxR2nl-zd1BpqBj1WlaBlMFojYzeyFe7t-U5xXZMCN3FoRoezWvSlJbBMZWHmbBDfsvWy60OpHsxPJ4fXyQK0sL4");'></div>
+</div>
+</header>
+<div class="flex flex-1 flex-col lg:flex-row max-w-[1440px] mx-auto w-full">
+<!-- Sidebar Navigation -->
+<aside class="w-full lg:w-72 border-r border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<p class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 px-3 mb-2">Menu</p>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<p class="text-sm font-semibold">Pulpit</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-slate-900 shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<p class="text-sm font-bold">Ogłoszenia</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-sm font-semibold">Moje Zadania</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">forum</span>
+<p class="text-sm font-semibold">Czat grupowy</p>
+</a>
+<div class="h-px bg-slate-200 dark:bg-slate-800 my-4"></div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-sm font-semibold">Mój Profil</p>
+</a>
+</div>
+<div class="mt-auto bg-slate-100 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Status Wolontariusza</p>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Aktywny (Poziom 4)</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col p-6 md:p-10 gap-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-bold text-slate-900 dark:text-white">Centrum Komunikatów</h1>
+<p class="text-slate-500 dark:text-slate-400">Bądź na bieżąco z najnowszymi informacjami od koordynatorów.</p>
+</div>
+<!-- Filters / Tabs -->
+<div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="flex gap-8">
+<button class="border-b-2 border-primary pb-4 text-sm font-bold text-slate-900 dark:text-white">Wszystkie</button>
+<button class="border-b-2 border-transparent pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 relative">
+                            Nieprzeczytane
+                            <span class="absolute top-[-4px] right-[-14px] bg-primary text-[10px] text-slate-900 font-bold px-1.5 py-0.5 rounded-full ring-2 ring-background-light dark:ring-background-dark">2</span>
+</button>
+<button class="border-b-2 border-transparent pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">Przeczytane</button>
+</div>
+</div>
+<!-- Announcements List -->
+<div class="flex flex-col gap-4">
+<!-- New Announcement Card -->
+<div class="group relative flex flex-col md:flex-row gap-6 bg-white dark:bg-slate-900/40 p-6 rounded-2xl border border-primary/30 shadow-sm transition-all hover:shadow-md hover:border-primary/50">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="flex h-2.5 w-2.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Nowe</span>
+</div>
+<div class="flex items-start justify-center size-14 rounded-xl bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined text-[32px] mt-2.5">info</span>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">Obowiązkowe szkolenie BHP - Termin jesienny</h3>
+<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">Ważne</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">
+                                Szanowni Wolontariusze, przypominamy o konieczności przejścia corocznego szkolenia z zakresu bezpieczeństwa i higieny pracy. Spotkanie odbędzie się w najbliższy czwartek w sali konferencyjnej...
+                            </p>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    14 Października 2023, 10:30
+                                </div>
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">person</span>
+                                    Admin: Anna Kowalska
+                                </div>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-bold hover:bg-slate-800 transition-colors">
+                                Przeczytaj
+                            </button>
+</div>
+</div>
+<!-- Read Announcement Card -->
+<div class="group relative flex flex-col md:flex-row gap-6 bg-slate-50/50 dark:bg-slate-900/20 p-6 rounded-2xl border border-slate-200 dark:border-slate-800/50 opacity-80 hover:opacity-100 transition-all">
+<div class="flex items-start justify-center size-14 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-500 shrink-0">
+<span class="material-symbols-outlined text-[32px] mt-2.5">warning</span>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Zmiana godzin pracy biura w okresie świątecznym</h3>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">
+                                Informujemy, że w nadchodzącym tygodniu biuro koordynacji wolontariatu będzie czynne w zmienionych godzinach. Prosimy o zapoznanie się z nowym harmonogramem odbioru identyfikatorów...
+                            </p>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    12 Października 2023, 09:15
+                                </div>
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">corporate_fare</span>
+                                    Sekretariat Fundacji
+                                </div>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                                Zobacz ponownie
+                            </button>
+</div>
+</div>
+<!-- High Priority Announcement -->
+<div class="group relative flex flex-col md:flex-row gap-6 bg-white dark:bg-slate-900/40 p-6 rounded-2xl border border-primary/30 shadow-sm transition-all hover:shadow-md">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="flex h-2.5 w-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Nowe</span>
+</div>
+<div class="flex items-start justify-center size-14 rounded-xl bg-primary/20 text-slate-900 dark:text-primary shrink-0">
+<span class="material-symbols-outlined text-[32px] mt-2.5">celebration</span>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Integracja Wolontariuszy - Zaproszenie na ognisko</h3>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-slate-900">Wydarzenie</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">
+                                To już czas na zasłużony odpoczynek! Zapraszamy wszystkich aktywnych wolontariuszy na wieczorne ognisko integracyjne w Parku Miejskim. Zapewniamy poczęstunek i świetną atmosferę...
+                            </p>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    10 Października 2023, 15:45
+                                </div>
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">person</span>
+                                    Koordynator: Marek Nowak
+                                </div>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-primary text-slate-900 text-sm font-bold hover:bg-primary/90 transition-colors shadow-md shadow-primary/20">
+                                Dołącz
+                            </button>
+</div>
+</div>
+<!-- Older Read Announcement -->
+<div class="group relative flex flex-col md:flex-row gap-6 bg-slate-50/50 dark:bg-slate-900/20 p-6 rounded-2xl border border-slate-200 dark:border-slate-800/50 opacity-80 transition-all">
+<div class="flex items-start justify-center size-14 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-500 shrink-0">
+<span class="material-symbols-outlined text-[32px] mt-2.5">campaign</span>
+</div>
+<div class="flex flex-1 flex-col gap-2">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Rekrutacja do sekcji logistycznej</h3>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-2">
+                                Rusza nabór do wsparcia logistycznego przy nadchodzącym maratonie miejskim. Jeśli chcesz pomóc w organizacji zaplecza, zgłoś się przez formularz...
+                            </p>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    05 Października 2023, 12:00
+                                </div>
+<div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="material-symbols-outlined text-sm">groups</span>
+                                    Dział Logistyki
+                                </div>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                                Archiwum
+                            </button>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="flex justify-center py-4">
+<button class="flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                        Załaduj starsze ogłoszenia
+                    </button>
+</div>
+</main>
+</div>
+</div>
+</div>
+</body></html>

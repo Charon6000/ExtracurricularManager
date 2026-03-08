@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Szczegóły ucznia - System Edukacyjny</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-4 bg-white dark:bg-slate-900 rounded-t-xl">
+<div class="flex items-center gap-4">
+<div class="bg-primary/20 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Szczegóły ucznia</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/20 text-slate-900 dark:text-slate-100 hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/20 text-slate-900 dark:text-slate-100 hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<div class="flex flex-col lg:flex-row gap-6 p-6 bg-white dark:bg-slate-900 border-x border-primary/10">
+<div class="flex flex-col gap-6 flex-1">
+<div class="flex items-start gap-6 p-4 rounded-xl bg-background-light dark:bg-background-dark/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl min-h-32 w-32 border-4 border-primary/20" data-alt="Portrait of a young smiling student boy" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCK7jnKZAWnIg8g2vdSTCJSXTLxGexJ0UXuWf7jSd4-BXw7WmlrJ5zPe7LrjHt6rmfkoszqoQQLdx8OWK7yhAnNm7iJ7mLi6Nfap59m_tx_VnxBJlkyheuDjoi-IOoPyXKd65bXCQxDougI0qk3b_HcjjeGOMmEtRXASwhG78K48GGDiof8m-sd2xyr1FwRKa2iCdY94pKKBIfXxeTN-NZGx_prNGV_ndikQdlOsTx9JMThBMUDWE72JFUFOYPnG84OkSMpR-T1mR0");'></div>
+<div class="flex flex-col justify-center gap-1">
+<h1 class="text-slate-900 dark:text-slate-100 text-3xl font-extrabold tracking-tight">Jan Kowalski</h1>
+<p class="text-primary font-semibold text-lg">Klasa 4B • ID: #4492</p>
+<div class="flex flex-col mt-2 gap-1">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">person</span>
+<span class="text-sm font-medium">Rodzic: Anna Kowalska (+48 123 456 789)</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">volunteer_activism</span>
+<span class="text-sm font-medium">Wolontariusz: Marek Nowak</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-primary/20 bg-white dark:bg-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Frekwencja ogólna</p>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-3xl font-bold">92%</p>
+<div class="w-full bg-primary/10 rounded-full h-2 mt-2">
+<div class="bg-primary h-2 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-primary/20 bg-white dark:bg-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Obecności</p>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-3xl font-bold">24</p>
+<p class="text-xs text-slate-500">W tym semestrze</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-primary/20 bg-white dark:bg-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Nieobecności</p>
+<span class="material-symbols-outlined text-red-500">cancel</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-3xl font-bold">2</p>
+<p class="text-xs text-slate-500">Usprawiedliwione: 1</p>
+</div>
+</div>
+<div class="rounded-xl border border-primary/20 p-6 bg-white dark:bg-slate-800">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">bar_chart</span>
+                                    Wykres frekwencji (ostatnie 4 miesiące)
+                                </h3>
+<div class="h-48 flex items-end justify-between gap-4 px-2">
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/40 rounded-t-md relative group h-[85%]">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">85%</div>
+</div>
+<span class="text-xs font-medium">Paź</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/60 rounded-t-md relative group h-[90%]">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">90%</div>
+</div>
+<span class="text-xs font-medium">Lis</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-md relative group h-[100%]">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">100%</div>
+</div>
+<span class="text-xs font-medium">Gru</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/80 rounded-t-md relative group h-[92%]">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">92%</div>
+</div>
+<span class="text-xs font-medium">Sty</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-80 flex flex-col gap-6">
+<div class="rounded-xl border border-primary/20 bg-background-light dark:bg-background-dark/30 p-4">
+<h3 class="text-base font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">event_note</span>
+                                    Nadchodzące zajęcia
+                                </h3>
+<div class="flex flex-col gap-3">
+<div class="p-3 bg-white dark:bg-slate-800 rounded-lg border-l-4 border-primary shadow-sm">
+<p class="text-xs text-slate-500 font-bold uppercase">Dzisiaj, 14:00</p>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Matematyka</p>
+<p class="text-xs text-slate-600 dark:text-slate-400">Sala 12 • Marek Nowak</p>
+</div>
+<div class="p-3 bg-white dark:bg-slate-800 rounded-lg border-l-4 border-primary shadow-sm">
+<p class="text-xs text-slate-500 font-bold uppercase">Środa, 15:30</p>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Język Angielski</p>
+<p class="text-xs text-slate-600 dark:text-slate-400">Sala 4 • Karolina Lipska</p>
+</div>
+<div class="p-3 bg-white dark:bg-slate-800 rounded-lg border-l-4 border-slate-300 dark:border-slate-600 shadow-sm opacity-70">
+<p class="text-xs text-slate-500 font-bold uppercase">Czwartek, 14:00</p>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Informatyka</p>
+<p class="text-xs text-slate-600 dark:text-slate-400">Sala Komputerowa</p>
+</div>
+</div>
+<button class="w-full mt-4 py-2 text-sm font-bold text-primary bg-primary/10 rounded-full hover:bg-primary/20 transition-colors">
+                                    Zobacz pełen harmonogram
+                                </button>
+</div>
+<div class="rounded-xl border border-primary/20 bg-background-light dark:bg-background-dark/30 p-4">
+<h3 class="text-base font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                                    Ostatnie notatki
+                                </h3>
+<div class="space-y-4">
+<div class="text-sm border-b border-primary/10 pb-2">
+<p class="text-xs text-primary font-bold">12.01.2024</p>
+<p class="italic text-slate-700 dark:text-slate-300">"Janek bardzo dobrze radzi sobie z ułamkami. Wymaga jednak powtórzenia geometrii."</p>
+</div>
+<div class="text-sm border-b border-primary/10 pb-2">
+<p class="text-xs text-primary font-bold">05.01.2024</p>
+<p class="italic text-slate-700 dark:text-slate-300">"Wykazał duże zaangażowanie podczas zajęć grupowych."</p>
+</div>
+</div>
+<button class="w-full mt-4 py-2 text-sm font-bold bg-primary text-slate-900 rounded-full hover:shadow-lg transition-all">
+                                    Dodaj notatkę
+                                </button>
+</div>
+</div>
+</div>
+<footer class="flex items-center justify-between border-t border-solid border-primary/20 px-10 py-6 bg-white dark:bg-slate-900 rounded-b-xl">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="text-sm font-bold">Pulpit</span>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm font-bold">Uczniowie</span>
+</div>
+<div class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+<span class="text-sm font-bold">Harmonogram</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 rounded-full px-4 py-1.5 flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-bold text-slate-900 dark:text-slate-100">Sesja aktywna: Marek N.</span>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
+</body></html>

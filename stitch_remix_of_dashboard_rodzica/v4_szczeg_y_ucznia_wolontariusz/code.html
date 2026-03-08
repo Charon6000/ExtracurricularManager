@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Wolontariusz V4 - Szczegóły ucznia</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Main Container -->
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Header -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 lg:px-40 bg-white dark:bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-4xl">volunteer_activism</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-tight tracking-tight">Wolontariusz V4</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Panel Koordynatora</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</header>
+<main class="px-6 py-8 lg:px-40 max-w-[1440px] mx-auto w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Sidebar / Navigation -->
+<aside class="lg:col-span-3 space-y-2">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Pulpit</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-slate-900 font-bold shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Uczniowie</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-medium">Kalendarz</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Ustawienia</span>
+</a>
+</nav>
+</aside>
+<!-- Content Area -->
+<div class="lg:col-span-9 space-y-8">
+<!-- Student Profile Card -->
+<section class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left">
+<div class="relative">
+<div class="h-32 w-32 rounded-full border-4 border-primary/20 overflow-hidden bg-slate-200 dark:bg-slate-700">
+<img class="h-full w-full object-cover" data-alt="Portret uśmiechniętego ucznia w okularach" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt5pBLpsLnvpSj-Brxd8svEqhr4Iv1jcCgejCvibGSHGisZE3GvlF_tZbMrSkL2NbXrqvgJYi6GI0-QcPEGibA9E2ZX3EyduSsJ1oi64ZfSAeNb6Uhf4rVQFCqidrwLUQDJwPbHT98OcpfrmBlkHKyO9_MVS8dOjqfxbFPKzW70MEi0YgCFUHjkY-40xLeUgYjXJ-Z_8BHo6ss_ShsyAZwLpHeC_8R0KIXK6OBhKlFZu_UGveM67mBN8cqsF2EB-0lvYLtpWDR-bU"/>
+</div>
+<span class="absolute bottom-2 right-2 bg-primary h-4 w-4 rounded-full border-2 border-white dark:border-slate-900"></span>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex flex-col md:flex-row md:items-center gap-2">
+<h2 class="text-3xl font-bold tracking-tight">Kacper Nowak</h2>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full w-fit mx-auto md:mx-0">AKTYWNY</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 font-medium">Klasa 4b | Szkoła Podstawowa nr 5</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+<div class="flex items-center gap-1 text-sm text-slate-500">
+<span class="material-symbols-outlined text-sm">badge</span>
+<span>ID: 129384</span>
+</div>
+<div class="flex items-center gap-1 text-sm text-slate-500">
+<span class="material-symbols-outlined text-sm">event</span>
+<span>Dołączył: Wrzesień 2023</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 w-full md:w-auto">
+<button class="bg-primary text-slate-900 px-6 py-2.5 rounded-full font-bold hover:brightness-110 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                                    Dodaj zajęcia
+                                </button>
+</div>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Frekwencja</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold">92%</span>
+<span class="text-primary text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                                    2%
+                                </span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Suma godzin</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold">24h</span>
+<span class="text-red-500 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+                                    1h
+                                </span>
+</div>
+<p class="text-xs text-slate-400 mt-4">W tym miesiącu</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Postępy naukowe</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold">+15%</span>
+<span class="text-primary text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                                    5%
+                                </span>
+</div>
+<p class="text-xs text-slate-400 mt-4">Względem poprzedniego kwartału</p>
+</div>
+</section>
+<!-- History and Notes Section -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<!-- History Table -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold">Historia zajęć</h3>
+<button class="text-primary text-sm font-bold hover:underline">Zobacz wszystko</button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500">
+<tr>
+<th class="px-4 py-3 font-semibold">Data</th>
+<th class="px-4 py-3 font-semibold">Przedmiot</th>
+<th class="px-4 py-3 font-semibold text-right">Czas</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-4 font-medium">12.05.2024</td>
+<td class="px-4 py-4">Matematyka - Ułamki</td>
+<td class="px-4 py-4 text-right text-slate-500">90 min</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-4 font-medium">10.05.2024</td>
+<td class="px-4 py-4">Język Angielski - Gramatyka</td>
+<td class="px-4 py-4 text-right text-slate-500">60 min</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-4 font-medium">05.05.2024</td>
+<td class="px-4 py-4">Matematyka - Powtórzenie</td>
+<td class="px-4 py-4 text-right text-slate-500">60 min</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-4 font-medium">01.05.2024</td>
+<td class="px-4 py-4">Przyroda - Układ słoneczny</td>
+<td class="px-4 py-4 text-right text-slate-500">45 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Volunteer Notes Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold">Notatki wolontariusza</h3>
+<span class="material-symbols-outlined text-slate-400">description</span>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4">
+<div class="space-y-4 max-h-[320px] overflow-y-auto pr-2">
+<!-- Existing Note -->
+<div class="p-4 bg-background-light dark:bg-slate-800 rounded-xl relative">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400">12 MAJA, 2024</span>
+<span class="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded">WAŻNE</span>
+</div>
+<p class="text-sm leading-relaxed">Kacper miał dzisiaj problem z koncentracją, ale pod koniec zajęć bardzo dobrze poradził sobie z zadaniami z dzielenia ułamków. Warto powtórzyć to na kolejnym spotkaniu.</p>
+</div>
+<!-- Existing Note -->
+<div class="p-4 bg-background-light dark:bg-slate-800 rounded-xl">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-400">05 MAJA, 2024</span>
+</div>
+<p class="text-sm leading-relaxed">Bardzo chętnie opowiadał o projekcie z biologii. Wykazuje duże zainteresowanie naukami przyrodniczymi.</p>
+</div>
+</div>
+<!-- New Note Input -->
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<label class="block text-sm font-semibold mb-2">Dodaj nową uwagę</label>
+<textarea class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border-none focus:ring-2 focus:ring-primary text-sm min-h-[100px] resize-none" placeholder="Wpisz swoje spostrzeżenia o postępach lub zachowaniu dziecka..."></textarea>
+<div class="flex justify-end mt-3">
+<button class="bg-primary text-slate-900 px-6 py-2 rounded-full font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
+                                            Zapisz notatkę
+                                        </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Footer -->
+<footer class="mt-auto px-6 py-8 lg:px-40 border-t border-slate-200 dark:border-slate-800 text-center text-slate-500 text-sm">
+<p>© 2024 Wolontariusz V4. System wspomagania koordynacji pomocy edukacyjnej.</p>
+</footer>
+</div>
+</div>
+</body></html>

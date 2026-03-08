@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header/Navigation -->
+<header class="flex items-center justify-between border-b border-primary/10 px-6 py-4 md:px-20 lg:px-40 bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-3 text-slate-900 dark:text-slate-100">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">home_pin</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight font-display">Dom na Skraju</h2>
+</div>
+<div class="hidden md:flex gap-4">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Portal Społecznościowy</span>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-6">
+<div class="w-full max-w-[1000px] grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white dark:bg-slate-900/50 rounded-xl shadow-xl shadow-primary/5 overflow-hidden border border-primary/5">
+<!-- Left Side: Visual/Welcome -->
+<div class="relative h-64 md:h-full min-h-[400px] w-full overflow-hidden hidden md:block">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/40 to-primary/10 mix-blend-multiply z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Children and mentors playing together in a community garden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXx88jPSmmyCg4vlO-2gK78K0jcnANRDGtHrZgw7mschqDnMrC_0iqVZlnswysQAnInzwidO7AVmz6-FecIcR7ac0Pvc1PUqVS0LLtbsPqJFoySv5N-WhXd3xjB5JTvg9hEEnHLzfVr2FBTKEkVHzWVJGMwoLrA8Ty1KJ_IKPNJe9MKJfRi1SUa9NhpQT6LLb3IkysyH4Waq6W4WIpLJRJBuOn0YO-J9K3WczN3v8uAzHNI1MTbvp0pwmbxPY4YpXvf_GdgKrdUCA6');">
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-10 z-20 bg-gradient-to-t from-background-dark/80 to-transparent">
+<h3 class="text-white text-3xl font-bold mb-2">Budujemy przyszłość razem</h3>
+<p class="text-primary font-medium">Miejsce spotkań, nauki i rozwoju dla całej społeczności.</p>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="p-8 md:p-12">
+<div class="flex flex-col gap-2 mb-8">
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100 font-display">Witaj w Domu na Skraju</h1>
+<p class="text-slate-500 dark:text-slate-400">Zaloguj się, aby uzyskać dostęp do swojego panelu.</p>
+</div>
+<form class="flex flex-col gap-5">
+<!-- Email Field -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 px-1">Email lub nazwa użytkownika</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="Twoja nazwa lub email" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Hasło</label>
+<a class="text-xs font-bold text-primary hover:underline" href="#">Zapomniałeś hasła?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-12 pr-12 py-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-primary" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="mt-4 w-full bg-primary text-background-dark font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+                                Zaloguj się
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Role Info / Hint -->
+<div class="mt-6 p-4 rounded-lg bg-primary/5 border border-primary/10 flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Portal automatycznie rozpozna Twoje uprawnienia (Wychowanek, Rodzic lub Pracownik) po poprawnym zalogowaniu.
+                                </p>
+</div>
+</form>
+<div class="mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-sm text-slate-500">
+                                Nie masz jeszcze konta? 
+                                <a class="text-primary font-bold hover:underline" href="#">Skontaktuj się z administracją</a>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="py-6 px-10 text-center">
+<p class="text-xs text-slate-400 dark:text-slate-600">© 2024 Fundacja Dom na Skraju. Wszystkie prawa zastrzeżone.</p>
+</footer>
+</div>
+</div>
+</body></html>
