@@ -179,7 +179,7 @@ export default function ParentAttendance() {
         Frekwencja dziecka
       </h1>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           { label: 'Ogolna frekwencja', value: `${overallPct}%`, icon: 'query_stats', color: 'text-[#13ec37]' },
           { label: 'Obecnosci', value: String(totalPresent), icon: 'check_circle', color: 'text-green-600' },
@@ -187,7 +187,7 @@ export default function ParentAttendance() {
         ].map((stat) => (
           <div key={stat.label} className="bg-white rounded-2xl border border-slate-200 p-5 text-center">
             <span className={`material-symbols-outlined text-3xl ${stat.color}`}>{stat.icon}</span>
-            <p className="text-3xl font-black mt-2">{stat.value}</p>
+            <p className="text-2xl sm:text-3xl font-black mt-2">{stat.value}</p>
             <p className="text-xs text-slate-400 font-semibold mt-1">{stat.label}</p>
           </div>
         ))}
@@ -218,7 +218,7 @@ export default function ParentAttendance() {
             <div className="px-5 py-8 text-center text-slate-400">Brak nieobecnosci</div>
           ) : (
             absenceHistory.map((item, idx) => (
-              <div key={idx} className="px-5 py-4 flex items-center justify-between">
+              <div key={idx} className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <p className="font-semibold">{item.class}</p>
                   <p className="text-sm text-slate-400">{item.date} • {item.reason}</p>

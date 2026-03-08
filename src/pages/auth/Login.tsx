@@ -26,14 +26,14 @@ export default function Login() {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#f6f8f6]">
-      <header className="flex items-center justify-between border-b border-[#13ec37]/10 px-4 sm:px-5 md:px-10 lg:px-20 py-4 bg-[#f6f8f6]">
+      <header className="flex items-center justify-between border-b border-[#13ec37]/10 px-4 sm:px-5 md:px-10 lg:px-20 pt-[max(1rem,env(safe-area-inset-top))] pb-4 bg-[#f6f8f6]">
         <div className="flex items-center gap-3 text-slate-900">
           <div className="size-8 bg-[#13ec37] rounded flex items-center justify-center text-[#102213]">
             <span className="material-symbols-outlined font-bold">home_pin</span>
           </div>
-          <h2 className="text-xl font-bold leading-tight tracking-tight">Dom na Skraju</h2>
+          <h2 className="text-base sm:text-xl font-bold leading-tight tracking-tight">Dom na Skraju</h2>
         </div>
-        <span className="text-sm font-medium text-slate-500">Portal Spolecznosciowy</span>
+        <span className="hidden sm:inline text-sm font-medium text-slate-500">Portal Spolecznosciowy</span>
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-5 py-6 md:py-8">
@@ -54,7 +54,7 @@ export default function Login() {
           {/* Right form */}
           <div className="p-6 sm:p-8 md:p-12">
             <div className="flex flex-col gap-2 mb-8">
-              <h1 className="text-3xl font-black tracking-tight text-slate-900">Witaj w Domu na Skraju</h1>
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Witaj w Domu na Skraju</h1>
               <p className="text-slate-500">Zaloguj sie, aby uzyskac dostep do swojego panelu.</p>
             </div>
 
@@ -112,7 +112,7 @@ export default function Login() {
                   <span className="material-symbols-outlined text-[#13ec37]">info</span>
                   <p className="text-xs text-slate-600">Kliknij aby zaladowac dane logowania:</p>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex gap-2">
                   {[
                     { label: 'Admin', email: 'admin@domnskraju.pl', pass: 'Test123!' },
                     { label: 'Rodzic', email: 'anna.kowalska@email.pl', pass: 'Test123!' },
@@ -122,7 +122,7 @@ export default function Login() {
                       key={c.email}
                       type="button"
                       onClick={() => { setEmail(c.email); setPassword(c.pass); }}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-[#13ec37] hover:text-[#13ec37] transition-all"
+                      className="flex-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-[#13ec37] hover:text-[#13ec37] transition-all"
                     >
                       {c.label}
                     </button>
@@ -141,7 +141,7 @@ export default function Login() {
         </div>
       </main>
 
-      <footer className="py-6 px-10 text-center">
+      <footer className="py-6 px-4 sm:px-10 text-center">
         <p className="text-xs text-slate-400">&copy; 2024 Fundacja Dom na Skraju. Wszystkie prawa zastrzezone.</p>
       </footer>
     </div>

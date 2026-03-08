@@ -27,13 +27,13 @@ export default function ParentDashboard() {
   return (
     <div className="w-full max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8">
       <div className="flex flex-col gap-2 mb-8">
-        <h1 className="text-4xl font-black leading-tight tracking-tight">Witaj z powrotem!</h1>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight">Witaj z powrotem!</h1>
         <p className="text-[#13ec37] font-medium">Oto co dzieje się z Twoim dzieckiem dzisiaj.</p>
       </div>
 
       {/* Upcoming Activity */}
       <section className="mb-10">
-        <h2 className="text-[22px] font-bold leading-tight mb-4 flex items-center gap-2">
+        <h2 className="text-lg sm:text-[22px] font-bold leading-tight mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-[#13ec37]">event_upcoming</span>
           Nadchodzące zajęcia Twojego dziecka
         </h2>
@@ -49,7 +49,7 @@ export default function ParentDashboard() {
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
                 <div className="flex justify-between items-start">
-                  <p className="text-2xl font-bold">Korepetycje z matematyki</p>
+                  <p className="text-lg sm:text-2xl font-bold">Korepetycje z matematyki</p>
                   <span className="bg-[#13ec37]/10 text-[#102213] text-xs font-bold px-3 py-1 rounded-full uppercase">Dziś</span>
                 </div>
                 <div className="flex flex-col gap-2 text-slate-500 mt-3">
@@ -63,16 +63,16 @@ export default function ParentDashboard() {
                   </div>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3 mt-6">
-                <button onClick={handleConfirmAttendance} className="flex-1 flex min-w-[120px] sm:min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-4 sm:px-6 bg-[#13ec37] text-[#102213] font-bold transition-transform active:scale-95 shadow-lg shadow-[#13ec37]/20">
-                  <span className="material-symbols-outlined">check_circle</span>
+              <div className="flex flex-col sm:flex-row gap-3 mt-6">
+                <button onClick={handleConfirmAttendance} className="flex items-center justify-center gap-2 rounded-full h-12 px-5 bg-[#13ec37] text-[#102213] text-sm sm:text-base font-bold transition-transform active:scale-95 shadow-lg shadow-[#13ec37]/20">
+                  <span className="material-symbols-outlined text-xl">check_circle</span>
                   Potwierdź obecność
                 </button>
                 <button
                   onClick={handleReportAbsence}
-                  className={`flex-1 flex min-w-[120px] sm:min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-4 sm:px-6 bg-red-500 text-white font-bold transition-colors active:scale-95 hover:bg-red-600 ${absenceShaking ? 'animate-shake' : ''}`}
+                  className={`flex items-center justify-center gap-2 rounded-full h-12 px-5 bg-red-500 text-white text-sm sm:text-base font-bold transition-colors active:scale-95 hover:bg-red-600 ${absenceShaking ? 'animate-shake' : ''}`}
                 >
-                  <span className="material-symbols-outlined">cancel</span>
+                  <span className="material-symbols-outlined text-xl">cancel</span>
                   Zgłoś nieobecność
                 </button>
               </div>

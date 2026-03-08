@@ -19,7 +19,7 @@ const BOTTOM_NAV = [
   { label: 'Home', icon: 'dashboard', path: '/parent' },
   { label: 'Grafik', icon: 'calendar_today', path: '/parent/schedule' },
   { label: 'Ogłoszenia', icon: 'campaign', path: '/parent/announcements' },
-  { label: 'Profil', icon: 'person', path: '/parent/settings' },
+  { label: 'Profil', icon: 'person', path: '/parent/alert-settings' },
 ];
 
 export default function ParentLayout({ children }: { children: React.ReactNode }) {
@@ -29,7 +29,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
   return (
     <div className="min-h-screen bg-[#f6f8f6] flex flex-col">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-[#13ec37]/10 px-4 py-3 sm:px-5 md:px-6 lg:px-10 bg-[#f6f8f6]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-[#13ec37]/10 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-5 md:px-6 lg:px-10 bg-[#f6f8f6]/90 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="size-8 bg-[#13ec37] rounded flex items-center justify-center text-[#102213]">
             <span className="material-symbols-outlined font-bold text-lg">home_pin</span>
@@ -54,11 +54,12 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
           </nav>
           <button
             onClick={handleLogout}
-            className="hidden md:flex items-center gap-1 text-sm text-slate-500 hover:text-red-500 transition-colors"
+            className="flex items-center gap-1 text-sm text-slate-500 hover:text-red-500 transition-colors"
+            title="Wyloguj"
           >
             <span className="material-symbols-outlined text-lg">logout</span>
           </button>
-          <div className="size-9 rounded-full bg-[#13ec37]/20 border-2 border-[#13ec37] flex items-center justify-center font-bold text-sm text-[#102213]">
+          <div className="hidden sm:flex size-9 rounded-full bg-[#13ec37]/20 border-2 border-[#13ec37] items-center justify-center font-bold text-sm text-[#102213]">
             {user?.name ? getInitials(user.name) : ''}
           </div>
         </div>
