@@ -37,7 +37,7 @@ export default function Forum() {
           />
           <div className="flex gap-2 justify-end">
             <button onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-100 transition-colors">Anuluj</button>
-            <button className="px-5 py-2 bg-[#13ec37] text-[#102213] rounded-xl text-sm font-bold hover:brightness-105 transition-all">Opublikuj</button>
+            <button onClick={() => alert('Opublikuj button clicked')} className="px-5 py-2 bg-[#13ec37] text-[#102213] rounded-xl text-sm font-bold hover:brightness-105 transition-all">Opublikuj</button>
           </div>
         </div>
       )}
@@ -55,15 +55,15 @@ export default function Forum() {
             <h3 className="font-bold text-lg mb-1">{p.title}</h3>
             <p className="text-slate-600 text-sm leading-relaxed">{p.content}</p>
             <div className="flex items-center gap-4 mt-4 pt-3 border-t border-slate-100">
-              <button className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#13ec37] transition-colors">
+              <button onClick={() => alert('Like button clicked')} className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#13ec37] transition-colors">
                 <span className="material-symbols-outlined text-lg">thumb_up</span>
                 <span>{p.likes}</span>
               </button>
-              <button className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#13ec37] transition-colors">
+              <button onClick={() => alert('Comment button clicked')} className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#13ec37] transition-colors">
                 <span className="material-symbols-outlined text-lg">chat_bubble</span>
                 <span>{p.comments}</span>
               </button>
-              <button className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#13ec37] transition-colors ml-auto">
+              <button onClick={() => alert('Share button clicked')} className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#13ec37] transition-colors ml-auto">
                 <span className="material-symbols-outlined text-lg">share</span>
               </button>
             </div>

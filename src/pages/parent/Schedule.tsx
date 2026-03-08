@@ -1,17 +1,19 @@
 // Parent Schedule
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const DAYS = ['Pon', 'Wt', 'Śr', 'Czw', 'Pt'];
 const TODAY = 2;
 
-const WEEK_EVENTS: { day: number; time: string; name: string; room: string; status: 'confirmed' | 'pending' | 'absent' }[] = [
-  { day: 0, time: '14:00', name: 'Matematyka', room: 'Sala 204', status: 'confirmed' },
-  { day: 2, time: '15:30', name: 'Angielski', room: 'Sala 102', status: 'pending' },
-  { day: 4, time: '16:00', name: 'Plastyka', room: 'Pracownia', status: 'confirmed' },
+const WEEK_EVENTS: { id: number; day: number; time: string; name: string; room: string; status: 'confirmed' | 'pending' | 'absent' }[] = [
+  { id: 1, day: 0, time: '14:00', name: 'Matematyka', room: 'Sala 204', status: 'confirmed' },
+  { id: 2, day: 2, time: '15:30', name: 'Angielski', room: 'Sala 102', status: 'pending' },
+  { id: 3, day: 4, time: '16:00', name: 'Plastyka', room: 'Pracownia', status: 'confirmed' },
 ];
 
 export default function ParentSchedule() {
   const [selectedDay, setSelectedDay] = useState(TODAY);
+  const navigate = useNavigate();
   const dayEvents = WEEK_EVENTS.filter(e => e.day === selectedDay);
 
   return (
@@ -51,7 +53,11 @@ export default function ParentSchedule() {
       ) : (
         <div className="flex flex-col gap-4">
           {dayEvents.map(ev => (
-            <div key={ev.name} className="bg-white rounded-2xl border border-slate-200 p-5 flex items-center gap-4 hover:border-[#13ec37] transition-all">
+            <div
+              key={ev.id}
+              onClick={() => navigate(`/parent/classes/${ev.id}`)}
+              className="cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 flex items-center gap-4 hover:border-[#13ec37] transition-all"
+            >
               <div className="min-w-[56px] text-center p-2 bg-[#13ec37]/10 rounded-xl">
                 <p className="text-[11px] font-bold text-slate-400 uppercase mb-0.5">Start</p>
                 <p className="text-base font-black text-[#102213]">{ev.time}</p>

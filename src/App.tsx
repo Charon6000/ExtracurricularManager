@@ -20,6 +20,7 @@ import AdminGenerateUser from './pages/admin/GenerateUser';
 import AdminSchedule from './pages/admin/Schedule';
 import AdminClasses from './pages/admin/Classes';
 import AdminCreateClass from './pages/admin/CreateClass';
+import AdminClassDetails from './pages/admin/ClassDetails';
 import AdminAttendancePanel from './pages/admin/AttendancePanel';
 import AdminAnnouncements from './pages/admin/Announcements';
 import AdminAddAnnouncement from './pages/admin/AddAnnouncement';
@@ -55,6 +56,7 @@ import VolunteerAttendance from './pages/volunteer/VolunteerAttendance';
 import VolunteerSchedule from './pages/volunteer/VolunteerSchedule';
 import VolunteerAnnouncements from './pages/volunteer/VolunteerAnnouncements';
 import VolunteerReportAbsence from './pages/volunteer/VolunteerReportAbsence';
+import AlertExamples from './components/testowane/AlertExamples';
 
 function RootRedirect() {
   const { isAuthenticated, user } = useAuth();
@@ -108,6 +110,7 @@ export default function App() {
           <Route path="/admin/schedule" element={<Admin page={<AdminSchedule />} />} />
           <Route path="/admin/classes" element={<Admin page={<AdminClasses />} />} />
           <Route path="/admin/classes/new" element={<Admin page={<AdminCreateClass />} />} />
+          <Route path="/admin/classes/:id" element={<Admin page={<AdminClassDetails />} />} />
           <Route path="/admin/classes/:id/qr" element={<Admin page={<AdminQRCode />} />} />
           <Route path="/admin/attendance" element={<Admin page={<AdminAttendancePanel />} />} />
           <Route path="/admin/announcements" element={<Admin page={<AdminAnnouncements />} />} />
@@ -144,6 +147,9 @@ export default function App() {
           <Route path="/volunteer/announcements" element={<Volunteer page={<VolunteerAnnouncements />} />} />
           <Route path="/volunteer/forum" element={<Volunteer page={<Forum />} />} />
           <Route path="/volunteer/absence" element={<Volunteer page={<VolunteerReportAbsence />} />} />
+
+          {/* Testy */}
+          <Route path="/test/alerty" element={<AlertExamples name="Staś" />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

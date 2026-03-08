@@ -103,13 +103,13 @@ export default function AdminUsers() {
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-1">
-                    <button className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors" title="Magic Link">
+                    <button onClick={() => alert('Magic link button clicked')} className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors" title="Magic Link">
                       <span className="material-symbols-outlined">magic_button</span>
                     </button>
-                    <button className="p-2 text-slate-400 hover:text-blue-500 transition-colors" title="Edytuj">
+                    <button onClick={() => alert('Edit button clicked')} className="p-2 text-slate-400 hover:text-blue-500 transition-colors" title="Edytuj">
                       <span className="material-symbols-outlined">edit</span>
                     </button>
-                    <button className="p-2 text-slate-400 hover:text-red-500 transition-colors" title="Usuń">
+                    <button onClick={() => alert('Delete button clicked')} className="p-2 text-slate-400 hover:text-red-500 transition-colors" title="Usuń">
                       <span className="material-symbols-outlined">delete</span>
                     </button>
                   </div>
@@ -121,12 +121,12 @@ export default function AdminUsers() {
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
           <p className="text-sm text-slate-500">Pokazano {filtered.length} z {USERS.length} użytkowników</p>
           <div className="flex gap-2">
-            <button className="p-2 rounded-lg bg-white border border-slate-200 text-slate-400 disabled:opacity-50" disabled>
+            <button onClick={() => alert('Previous page button clicked')} className="p-2 rounded-lg bg-white border border-slate-200 text-slate-400 disabled:opacity-50" disabled>
               <span className="material-symbols-outlined">chevron_left</span>
             </button>
             <button className="px-3.5 py-1 rounded-lg bg-[#13ec37] text-[#102213] font-bold">1</button>
-            <button className="px-3.5 py-1 rounded-lg hover:bg-slate-200 font-medium">2</button>
-            <button className="p-2 rounded-lg bg-white border border-slate-200 text-slate-400">
+            <button onClick={() => alert('Page 2 button clicked')} className="px-3.5 py-1 rounded-lg hover:bg-slate-200 font-medium">2</button>
+            <button onClick={() => alert('Next page button clicked')} className="p-2 rounded-lg bg-white border border-slate-200 text-slate-400">
               <span className="material-symbols-outlined">chevron_right</span>
             </button>
           </div>

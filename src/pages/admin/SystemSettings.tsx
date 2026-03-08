@@ -71,7 +71,7 @@ export default function AdminSettings() {
         </div>
       </div>
 
-      <button className="self-start bg-[#13ec37] text-[#102213] font-bold px-8 py-3 rounded-xl hover:brightness-105 transition-all flex items-center gap-2">
+      <button onClick={() => alert('Zapisz zmiany button clicked')} className="self-start bg-[#13ec37] text-[#102213] font-bold px-8 py-3 rounded-xl hover:brightness-105 transition-all flex items-center gap-2">
         <span className="material-symbols-outlined">save</span>
         Zapisz zmiany
       </button>

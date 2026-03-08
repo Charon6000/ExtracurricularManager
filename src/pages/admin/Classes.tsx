@@ -77,8 +77,8 @@ export default function AdminClasses() {
               <span className={`px-3 py-1 rounded-full text-xs font-bold ${STATUS_MAP[c.status].color}`}>
                 {STATUS_MAP[c.status].label}
               </span>
-              <button onClick={e => { e.stopPropagation(); navigate(`/admin/classes/${c.id}/qr`); }} className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors">
-                <span className="material-symbols-outlined">qr_code</span>
+              <button onClick={e => { e.stopPropagation(); navigate(`/admin/classes/${c.id}`); }} className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors">
+                <span className="material-symbols-outlined">visibility</span>
               </button>
             </div>
           </div>

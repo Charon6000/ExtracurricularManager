@@ -48,7 +48,7 @@ export default function VolunteerLayout({ children }: { children: React.ReactNod
               </NavLink>
             ))}
           </div>
-          <button className="size-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-[#13ec37]/20 transition-colors">
+          <button onClick={() => alert('Notification bell clicked')} className="size-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-[#13ec37]/20 transition-colors">
             <span className="material-symbols-outlined text-slate-700">notifications</span>
           </button>
           <button

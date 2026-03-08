@@ -92,7 +92,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className={`px-3 py-1 text-xs font-bold rounded-full ${c.statusColor}`}>{c.status}</span>
-                    <button className="material-symbols-outlined text-slate-400 hover:text-[#13ec37] transition-colors">more_vert</button>
+                    <button onClick={() => alert('More options button clicked')} className="material-symbols-outlined text-slate-400 hover:text-[#13ec37] transition-colors">more_vert</button>
                   </div>
                 </div>
               ))}
@@ -113,7 +113,7 @@ export default function AdminDashboard() {
                 <div>
                   <p className={`font-bold text-${a.color}-900`}>{a.title}</p>
                   <p className={`text-xs text-${a.color}-800/80 mt-1`}>{a.desc}</p>
-                  <button className={`mt-2 text-xs font-black uppercase text-${a.color}-600 hover:underline`}>{a.action}</button>
+                  <button onClick={() => alert('Action button clicked')} className={`mt-2 text-xs font-black uppercase text-${a.color}-600 hover:underline`}>{a.action}</button>
                 </div>
               </div>
             ))}

@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
 const TODAY_CLASSES = [
-  { time: '14:00', name: 'Matematyka – Rozszerzenie', student: 'Adam Nowak', room: 'Sala 204', active: true },
-  { time: '15:45', name: 'Język Angielski – Podstawy', student: 'Zosia Kowalska', room: 'Online', active: false },
-  { time: '17:30', name: 'Fizyka – Powtórka maturalna', student: 'Marek Wiśniewski', room: 'Sala 102', active: false },
+  { id: 1, time: '14:00', name: 'Matematyka – Rozszerzenie', student: 'Adam Nowak', room: 'Sala 204', active: true },
+  { id: 2, time: '15:45', name: 'Język Angielski – Podstawy', student: 'Zosia Kowalska', room: 'Online', active: false },
+  { id: 3, time: '17:30', name: 'Fizyka – Powtórka maturalna', student: 'Marek Wiśniewski', room: 'Sala 102', active: false },
 ];
 
 const STUDENTS = [
@@ -55,7 +55,11 @@ export default function VolunteerDashboard() {
           </div>
           <div className="flex flex-col gap-3">
             {TODAY_CLASSES.map(c => (
-              <div key={c.time} className={`flex items-center justify-between p-4 bg-white rounded-xl ${c.active ? 'border-l-4 border-[#13ec37]' : 'border-l-4 border-[#13ec37]/40'} shadow-sm`}>
+              <div
+              key={c.time}
+              onClick={() => navigate(`/parent/classes/${c.id}`)}
+              className={`cursor-pointer flex items-center justify-between p-4 bg-white rounded-xl ${c.active ? 'border-l-4 border-[#13ec37]' : 'border-l-4 border-[#13ec37]/40'} shadow-sm`}
+            >
                 <div className="flex items-center gap-4">
                   <div className={`${c.active ? 'bg-[#13ec37]/10 text-[#102213]' : 'bg-slate-100 text-slate-500'} size-12 rounded-lg flex items-center justify-center font-bold text-sm`}>
                     {c.time}
@@ -66,7 +70,7 @@ export default function VolunteerDashboard() {
                   </div>
                 </div>
                 <button
-                  onClick={() => navigate('/volunteer/attendance')}
+                  onClick={e => { e.stopPropagation(); navigate('/volunteer/attendance'); }}
                   className="px-4 py-2 bg-slate-100 rounded-full text-xs font-bold hover:bg-[#13ec37] hover:text-[#102213] transition-colors"
                 >
                   OBECNOŚĆ

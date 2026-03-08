@@ -82,7 +82,7 @@ export default function AdminAISchedule() {
                   <span className="px-2 py-0.5 bg-[#13ec37]/10 text-[#102213] text-xs font-bold rounded-full">AI</span>
                 </div>
               ))}
-              <button className="w-full py-2.5 bg-[#102213] text-white font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+              <button onClick={() => alert('Zapisz grafik button clicked')} className="w-full py-2.5 bg-[#102213] text-white font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
                 <span className="material-symbols-outlined">save</span>
                 Zapisz grafik
               </button>

@@ -57,9 +57,9 @@ export default function AdminParents() {
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-1">
-                    <button className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors"><span className="material-symbols-outlined">magic_button</span></button>
-                    <button className="p-2 text-slate-400 hover:text-blue-500 transition-colors"><span className="material-symbols-outlined">edit</span></button>
-                    <button className="p-2 text-slate-400 hover:text-red-500 transition-colors"><span className="material-symbols-outlined">delete</span></button>
+                    <button onClick={() => alert('Magic link button clicked')} className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors"><span className="material-symbols-outlined">magic_button</span></button>
+                    <button onClick={() => alert('Edit button clicked')} className="p-2 text-slate-400 hover:text-blue-500 transition-colors"><span className="material-symbols-outlined">edit</span></button>
+                    <button onClick={() => alert('Delete button clicked')} className="p-2 text-slate-400 hover:text-red-500 transition-colors"><span className="material-symbols-outlined">delete</span></button>
                   </div>
                 </td>
               </tr>

@@ -25,7 +25,7 @@ export default function AdminStudents() {
           <h1 className="text-3xl font-black">Lista uczniów</h1>
           <p className="text-slate-500 mt-1">Przeglądaj i zarządzaj wychowankami placówki.</p>
         </div>
-        <button className="bg-[#13ec37] text-[#102213] px-5 py-2.5 rounded-full font-bold text-sm flex items-center gap-2">
+        <button onClick={() => alert('Dodaj ucznia button clicked')} className="bg-[#13ec37] text-[#102213] px-5 py-2.5 rounded-full font-bold text-sm flex items-center gap-2">
           <span className="material-symbols-outlined">person_add</span>
           Dodaj ucznia
         </button>

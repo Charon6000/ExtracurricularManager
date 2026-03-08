@@ -53,10 +53,10 @@ export default function AdminAttendance() {
                 <p className="font-semibold">{s.name}</p>
               </div>
               <div className="flex gap-2">
-                <button className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${s.present === true ? 'bg-[#13ec37] text-[#102213]' : 'bg-slate-100 text-slate-500 hover:bg-green-100 hover:text-green-700'}`}>
+                <button onClick={() => alert('Present button clicked')} className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${s.present === true ? 'bg-[#13ec37] text-[#102213]' : 'bg-slate-100 text-slate-500 hover:bg-green-100 hover:text-green-700'}`}>
                   <span className="material-symbols-outlined text-lg">check</span>
                 </button>
-                <button className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${s.present === false ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-500 hover:bg-red-100 hover:text-red-600'}`}>
+                <button onClick={() => alert('Absent button clicked')} className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${s.present === false ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-500 hover:bg-red-100 hover:text-red-600'}`}>
                   <span className="material-symbols-outlined text-lg">close</span>
                 </button>
               </div>
@@ -64,7 +64,7 @@ export default function AdminAttendance() {
           ))}
         </div>
         <div className="p-5 border-t border-slate-100">
-          <button className="w-full bg-[#13ec37] text-[#102213] font-bold py-3 rounded-xl hover:brightness-105 transition-all">
+          <button onClick={() => alert('Zapisz obecność button clicked')} className="w-full bg-[#13ec37] text-[#102213] font-bold py-3 rounded-xl hover:brightness-105 transition-all">
             Zapisz obecność
           </button>
         </div>

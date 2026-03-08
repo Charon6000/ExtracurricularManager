@@ -49,7 +49,7 @@ export default function ParentDashboard() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-3 mt-6">
-                <button className="flex-1 flex min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-6 bg-[#13ec37] text-[#102213] font-bold transition-transform active:scale-95 shadow-lg shadow-[#13ec37]/20">
+                <button onClick={() => alert('Potwierdź obecność button clicked')} className="flex-1 flex min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-6 bg-[#13ec37] text-[#102213] font-bold transition-transform active:scale-95 shadow-lg shadow-[#13ec37]/20">
                   <span className="material-symbols-outlined">check_circle</span>
                   Potwierdź obecność
                 </button>
