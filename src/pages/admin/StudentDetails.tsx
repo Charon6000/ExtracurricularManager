@@ -80,6 +80,25 @@ export default function AdminStudentDetails() {
           ))}
         </div>
       </div>
+
+      {/* Actions */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <h3 className="font-bold text-lg mb-4">Akcje</h3>
+        <div className="flex flex-wrap gap-3">
+          <button className="bg-[#13ec37] text-[#102213] px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2">
+            <span className="material-symbols-outlined">edit</span>
+            Edytuj nazwę
+          </button>
+          <button className="bg-amber-100 text-amber-600 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-amber-200 transition-colors">
+            <span className="material-symbols-outlined">logout</span>
+            Wypisz z zajęć
+          </button>
+          <button className="bg-rose-100 text-rose-600 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-rose-200 transition-colors">
+            <span className="material-symbols-outlined">delete</span>
+            Usuń ucznia
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
