@@ -54,7 +54,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
           </nav>
           <button
             onClick={handleLogout}
-            className="hidden md:flex items-center gap-1 text-sm text-slate-500 hover:text-red-500 transition-colors"
+            className="flex items-center gap-1 text-sm text-slate-500 hover:text-red-500 transition-colors"
           >
             <span className="material-symbols-outlined text-lg">logout</span>
           </button>
