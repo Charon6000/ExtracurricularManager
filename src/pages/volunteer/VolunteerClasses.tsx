@@ -1,13 +1,73 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CLASSES } from './_data';
+import { useAuth } from '../../contexts/AuthContext';
+import { supabase } from '../../lib/supabase';
+
+const DAY_NAMES = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
+
+interface ClassRow {
+  id: string;
+  name: string;
+  time: string;
+  day: string;
+  room: string;
+}
 
 export default function VolunteerClasses() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const [classes, setClasses] = useState<ClassRow[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user?.id) {
+      setLoading(false);
+      return;
+    }
+    const fetchClasses = async () => {
+      setLoading(true);
+      try {
+        const { data, error } = await supabase
+          .from('classes')
+          .select('id, name, time, end_time, location, day_of_week')
+          .eq('volunteer_id', user.id)
+          .order('time', { ascending: true });
+
+        if (error) throw error;
+        const rows = (data || []) as any[];
+        setClasses(rows.map(c => {
+          const timeStr = c.time ? String(c.time).slice(0, 5) : '--:--';
+          const endStr = c.end_time ? String(c.end_time).slice(0, 5) : '';
+          const time = endStr ? `${timeStr} – ${endStr}` : timeStr;
+          const dayNum = c.day_of_week != null ? Number(c.day_of_week) : 0;
+          const day = DAY_NAMES[dayNum] ?? DAY_NAMES[dayNum - 1] ?? '—';
+          return {
+            id: c.id,
+            name: c.name || 'Zajęcia',
+            time,
+            day,
+            room: c.location || 'Brak sali',
+          };
+        }));
+      } catch {
+        setClasses([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchClasses();
+  }, [user?.id]);
+
   return (
     <div className="px-6 py-8 lg:px-20 max-w-[1440px] mx-auto flex flex-col gap-6">
       <h1 className="text-3xl font-black">Moje zajęcia</h1>
+      {loading ? (
+        <p className="text-slate-400">Ładowanie...</p>
+      ) : classes.length === 0 ? (
+        <p className="text-slate-500">Brak przypisanych zajęć.</p>
+      ) : (
       <div className="flex flex-col gap-3">
-        {CLASSES.map(c => (
+        {classes.map(c => (
           <div key={c.id} onClick={() => navigate(`/volunteer/classes/${c.id}`)}
             className="bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer hover:border-[#13ec37] hover:shadow-md transition-all group flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -32,6 +92,7 @@ export default function VolunteerClasses() {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 }

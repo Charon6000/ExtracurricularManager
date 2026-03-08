@@ -1,21 +1,111 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { supabase } from '../../lib/supabase';
 
-const TODAY_CLASSES = [
-  { id: 1, time: '14:00', name: 'Matematyka – Rozszerzenie', student: 'Adam Nowak', room: 'Sala 204', active: true },
-  { id: 2, time: '15:45', name: 'Język Angielski – Podstawy', student: 'Zosia Kowalska', room: 'Online', active: false },
-  { id: 3, time: '17:30', name: 'Fizyka – Powtórka maturalna', student: 'Marek Wiśniewski', room: 'Sala 102', active: false },
-];
+interface TodayClass {
+  id: string;
+  time: string;
+  name: string;
+  // student: string;
+  room: string;
+  active: boolean;
+}
 
-const STUDENTS = [
-  { name: 'Adam Nowak', grade: 'Klasa 8, Matematyka', initials: 'AN' },
-  { name: 'Zosia Kowalska', grade: 'Klasa 6, Angielski', initials: 'ZK' },
-  { name: 'Marek Wiśniewski', grade: 'Klasa 1 LO, Fizyka', initials: 'MW' },
-];
+interface StudentRow {
+  id: string;
+  name: string;
+  grade: string;
+  initials: string;
+}
 
 export default function VolunteerDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [todayClasses, setTodayClasses] = useState<TodayClass[]>([]);
+  const [classesLoading, setClassesLoading] = useState(true);
+  const [students, setStudents] = useState<StudentRow[]>([]);
+  const [studentsLoading, setStudentsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user?.id) {
+      setClassesLoading(false);
+      return;
+    }
+    const today = new Date().getDay();
+    const fetchClasses = async () => {
+      setClassesLoading(true);
+      try {
+        const { data, error } = await supabase
+          .from('classes')
+          .select('id, name, time, end_time, location, day_of_week, class_enrollments(students(first_name, last_name))')
+          .eq('volunteer_id', user.id)
+          .order('time', { ascending: true });
+
+        if (error) throw error;
+        const rows = (data || []) as any[];
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+        const mapped: TodayClass[] = rows
+          .filter(c => c.day_of_week == null || Number(c.day_of_week) === today)
+          .map(c => {
+            const timeStr = c.time ? String(c.time).slice(0, 5) : '--:--';
+            const [h, m] = timeStr.split(':').map(Number);
+            const startMinutes = (h || 0) * 60 + (m || 0);
+            const firstStudent = (c.class_enrollments as any[])?.[0]?.students;
+            const studentName = firstStudent
+              ? `${firstStudent.first_name || ''} ${firstStudent.last_name || ''}`.trim()
+              : 'Brak uczniów';
+            return {
+              id: c.id,
+              time: timeStr,
+              name: c.name || 'Zajęcia',
+              student: studentName,
+              room: c.location || 'Brak sali',
+              active: currentMinutes >= startMinutes && currentMinutes <= startMinutes + 120,
+            };
+          });
+        setTodayClasses(mapped);
+      } catch {
+        setTodayClasses([]);
+      } finally {
+        setClassesLoading(false);
+      }
+    };
+    fetchClasses();
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (!user?.id) {
+      setStudentsLoading(false);
+      return;
+    }
+    const fetchStudents = async () => {
+      setStudentsLoading(true);
+      try {
+        const { data, error } = await supabase
+          .from('students')
+          .select('id, first_name, last_name, grade')
+          .eq('volunteer_id', user.id)
+          .order('last_name', { ascending: true });
+
+        if (error) throw error;
+        const rows = (data || []) as any[];
+        setStudents(rows.map(s => ({
+          id: s.id,
+          name: `${s.first_name || ''} ${s.last_name || ''}`.trim(),
+          grade: s.grade || '—',
+          initials: `${(s.first_name || '')[0] || ''}${(s.last_name || '')[0] || ''}`.toUpperCase() || '?',
+        })));
+      } catch {
+        setStudents([]);
+      } finally {
+        setStudentsLoading(false);
+      }
+    };
+    fetchStudents();
+  }, [user?.id]);
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 px-6 py-8 lg:px-20 max-w-[1440px] mx-auto w-full">
@@ -24,19 +114,25 @@ export default function VolunteerDashboard() {
         <section>
           <p className="text-[#13ec37] font-bold text-sm uppercase tracking-widest">Witaj ponownie</p>
           <h1 className="text-4xl font-black tracking-tight">Cześć, {user?.name.split(' ')[0]}! 👋</h1>
-          <p className="text-slate-600 mt-1">Masz dzisiaj {TODAY_CLASSES.length} zaplanowane lekcje. Powodzenia!</p>
+          <p className="text-slate-600 mt-1">Masz dzisiaj {todayClasses.length} zaplanowane lekcje. Powodzenia!</p>
         </section>
 
         {/* Quick actions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <button className="flex items-center gap-4 p-4 bg-[#13ec37] text-[#102213] rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-[#13ec37]/20">
+          <button
+            onClick={() => navigate('/volunteer/scan-qr')}
+            className="flex items-center gap-4 p-4 bg-[#13ec37] text-[#102213] rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-[#13ec37]/20"
+          >
             <span className="material-symbols-outlined text-3xl">qr_code_scanner</span>
             <div className="text-left">
               <p className="text-lg">Skanuj QR</p>
               <p className="text-xs font-medium opacity-80">Szybka obecność ucznia</p>
             </div>
           </button>
-          <button className="flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-xl font-bold hover:border-[#13ec37] transition-all">
+          <button
+            onClick={() => navigate('/volunteer/reports/new')}
+            className="flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-xl font-bold hover:border-[#13ec37] transition-all"
+          >
             <span className="material-symbols-outlined text-3xl text-[#13ec37]">add_circle</span>
             <div className="text-left">
               <p className="text-lg">Nowy raport</p>
@@ -54,10 +150,15 @@ export default function VolunteerDashboard() {
             </button>
           </div>
           <div className="flex flex-col gap-3">
-            {TODAY_CLASSES.map(c => (
+            {classesLoading ? (
+              <p className="text-slate-400 py-4">Ładowanie zajęć...</p>
+            ) : todayClasses.length === 0 ? (
+              <p className="text-slate-500 py-4">Brak zajęć na dziś.</p>
+            ) : (
+              todayClasses.map(c => (
               <div
-              key={c.time}
-              onClick={() => navigate(`/parent/classes/${c.id}`)}
+              key={c.id}
+              onClick={() => navigate(`/volunteer/classes/${c.id}`)}
               className={`cursor-pointer flex items-center justify-between p-4 bg-white rounded-xl ${c.active ? 'border-l-4 border-[#13ec37]' : 'border-l-4 border-[#13ec37]/40'} shadow-sm`}
             >
                 <div className="flex items-center gap-4">
@@ -76,7 +177,8 @@ export default function VolunteerDashboard() {
                   OBECNOŚĆ
                 </button>
               </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
       </div>
@@ -90,8 +192,16 @@ export default function VolunteerDashboard() {
             <span className="material-symbols-outlined text-slate-400 cursor-pointer" onClick={() => navigate('/volunteer/students')}>group</span>
           </div>
           <div className="flex flex-col gap-4">
-            {STUDENTS.map(s => (
-              <div key={s.name} className="flex items-center gap-3">
+            {studentsLoading ? (
+              <p className="text-slate-400 text-sm">Ładowanie...</p>
+            ) : (
+              <>
+            {students.map(s => (
+              <div
+                key={s.id}
+                onClick={() => navigate(`/volunteer/students/${s.id}`)}
+                className="flex items-center gap-3 cursor-pointer hover:bg-[#13ec37]/5 rounded-lg p-1 -m-1 transition-colors"
+              >
                 <div className="size-10 rounded-full bg-[#13ec37]/20 flex items-center justify-center font-bold text-sm text-[#102213]">{s.initials}</div>
                 <div>
                   <p className="text-sm font-bold leading-none">{s.name}</p>
@@ -99,6 +209,8 @@ export default function VolunteerDashboard() {
                 </div>
               </div>
             ))}
+              </>
+            )}
             <button onClick={() => navigate('/volunteer/students')} className="w-full py-2 mt-1 border-2 border-dashed border-slate-200 rounded-xl text-xs font-bold text-slate-500 hover:border-[#13ec37] hover:text-[#13ec37] transition-colors">
               ZOBACZ WSZYSTKICH
             </button>

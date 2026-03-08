@@ -55,6 +55,9 @@ import VolunteerAttendance from './pages/volunteer/VolunteerAttendance';
 import VolunteerSchedule from './pages/volunteer/VolunteerSchedule';
 import VolunteerAnnouncements from './pages/volunteer/VolunteerAnnouncements';
 import VolunteerReportAbsence from './pages/volunteer/VolunteerReportAbsence';
+import VolunteerQRScanner from './pages/volunteer/VolunteerQRScanner';
+import VolunteerNewReport from './pages/volunteer/VolunteerNewReport';
+import VolunteerReports from './pages/volunteer/VolunteerReports';
 import AlertExamples from './components/testowane/AlertExamples';
 
 function RootRedirect() {
@@ -140,6 +143,9 @@ export default function App() {
           <Route path="/volunteer/classes" element={<Volunteer page={<VolunteerClasses />} />} />
           <Route path="/volunteer/classes/:id" element={<Volunteer page={<VolunteerClassDetails />} />} />
           <Route path="/volunteer/attendance" element={<Volunteer page={<VolunteerAttendance />} />} />
+          <Route path="/volunteer/scan-qr" element={<Volunteer page={<VolunteerQRScanner />} />} />
+          <Route path="/volunteer/reports/new" element={<Volunteer page={<VolunteerNewReport />} />} />
+          <Route path="/volunteer/reports" element={<Volunteer page={<VolunteerReports />} />} />
           <Route path="/volunteer/schedule" element={<Volunteer page={<VolunteerSchedule />} />} />
           <Route path="/volunteer/announcements" element={<Volunteer page={<VolunteerAnnouncements />} />} />
           <Route path="/volunteer/forum" element={<Volunteer page={<Forum />} />} />

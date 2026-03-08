@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
+import { AttendanceBar } from '../../components/AttendanceBar';
 
 interface StudentDetail {
   id: string;
@@ -137,6 +138,18 @@ export default function VolunteerStudentDetails() {
           <div>
             <h2 className="text-2xl font-black">{student.name}</h2>
             <p className="text-slate-500">{student.grade} • {student.classes}</p>
+          </div>
+        </div>
+        <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+          <p className="text-xs text-slate-400 font-bold uppercase mb-2">Statystyki</p>
+          <div className="flex items-center gap-4 flex-wrap">
+            <div>
+              <p className="text-2xl font-black text-[#102213]">{student.attendance}%</p>
+              <p className="text-xs text-slate-500">frekwencja</p>
+            </div>
+            <div className="flex-1 min-w-[120px]">
+              <AttendanceBar value={student.attendance} showLabel />
+            </div>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">

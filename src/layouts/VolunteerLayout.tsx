@@ -9,6 +9,7 @@ const NAV = [
   { label: 'Uczniowie', icon: 'school', path: '/volunteer/students' },
   { label: 'Zajęcia', icon: 'auto_stories', path: '/volunteer/classes' },
   { label: 'Grafik', icon: 'calendar_month', path: '/volunteer/schedule' },
+  { label: 'Raporty', icon: 'description', path: '/volunteer/reports' },
   { label: 'Ogłoszenia', icon: 'campaign', path: '/volunteer/announcements' },
   { label: 'Forum', icon: 'forum', path: '/volunteer/forum' },
 ];
