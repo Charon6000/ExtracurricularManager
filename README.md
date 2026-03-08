@@ -84,6 +84,8 @@ npm run start
 Build (Android/iOS przez EAS):
 
 ```bash
+
+
 npx eas login
 npx eas init
 npx eas build -p android --profile preview
