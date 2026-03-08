@@ -75,7 +75,7 @@ export default function VolunteerStudents() {
     fetchStudents();
   }, [user?.id]);
   return (
-    <div className="px-6 py-8 lg:px-20 max-w-[1440px] mx-auto flex flex-col gap-6">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
       <h1 className="text-3xl font-black">Moi uczniowie</h1>
       {loading ? (
         <p className="text-slate-400">Ładowanie...</p>

@@ -5,7 +5,7 @@ const ANNOUNCEMENTS = [
 
 export default function VolunteerAnnouncements() {
   return (
-    <div className="px-6 py-8 lg:px-20 max-w-[1440px] mx-auto flex flex-col gap-4">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-4">
       <h1 className="text-3xl font-black">Ogłoszenia</h1>
       {ANNOUNCEMENTS.map(a => (
         <div key={a.title} className="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#13ec37] transition-all cursor-pointer">

@@ -29,7 +29,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
   return (
     <div className="min-h-screen bg-[#f6f8f6] flex flex-col">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-[#13ec37]/10 px-4 md:px-10 py-3 bg-[#f6f8f6]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-[#13ec37]/10 px-4 py-3 sm:px-5 md:px-6 lg:px-10 bg-[#f6f8f6]/90 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="size-8 bg-[#13ec37] rounded flex items-center justify-center text-[#102213]">
             <span className="material-symbols-outlined font-bold text-lg">home_pin</span>
@@ -70,7 +70,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
       </main>
 
       {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-[#13ec37]/10 px-6 pb-5 pt-3 flex justify-around items-center z-50">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-[#13ec37]/10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 flex justify-around items-center z-50">
         {BOTTOM_NAV.map(item => (
           <NavLink
             key={item.path}

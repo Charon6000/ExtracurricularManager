@@ -132,14 +132,14 @@ export default function AdminSchedule() {
 
       {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</div>}
 
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white py-2 px-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-slate-100 rounded-lg py-1 px-2 w-[360px] max-w-full justify-between">
-            <button onClick={() => setWeekOffset(o => o - 1)} className="p-1.5 hover:bg-white rounded-md transition-all">
+          <div className="flex items-center gap-1 bg-slate-100 rounded-lg py-1 px-2 w-[280px] max-w-full justify-between">
+            <button onClick={() => setWeekOffset(o => o - 1)} className="p-1 hover:bg-white rounded-md transition-all">
               <span className="material-symbols-outlined text-base">chevron_left</span>
             </button>
-            <span className="text-sm font-bold px-2 text-center min-w-[240px]">{weekLabel}</span>
-            <button onClick={() => setWeekOffset(o => o + 1)} className="p-1.5 hover:bg-white rounded-md transition-all">
+            <span className="text-sm font-bold px-2 text-center min-w-[180px] truncate">{weekLabel}</span>
+            <button onClick={() => setWeekOffset(o => o + 1)} className="p-1 hover:bg-white rounded-md transition-all">
               <span className="material-symbols-outlined text-base">chevron_right</span>
             </button>
           </div>

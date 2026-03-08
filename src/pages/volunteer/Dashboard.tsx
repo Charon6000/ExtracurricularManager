@@ -108,7 +108,7 @@ export default function VolunteerDashboard() {
   }, [user?.id]);
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 px-6 py-8 lg:px-20 max-w-[1440px] mx-auto w-full">
+    <div className="flex flex-col lg:flex-row gap-6 md:gap-8 px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 max-w-[1440px] mx-auto w-full">
       {/* Left column */}
       <div className="flex-1 flex flex-col gap-8">
         <section>

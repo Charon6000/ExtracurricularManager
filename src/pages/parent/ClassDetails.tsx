@@ -46,7 +46,7 @@ export default function ParentClassDetails() {
 
   if (loading) {
     return (
-      <div className="max-w-2xl mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
+      <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
         <div className="text-center text-slate-400 py-12">Ładowanie...</div>
       </div>
     );
@@ -54,7 +54,7 @@ export default function ParentClassDetails() {
 
   if (!cls) {
     return (
-      <div className="max-w-2xl mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
+      <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
         <div className={`text-center py-12 ${error ? 'text-red-500' : 'text-slate-400'}`}>{error || 'Nie znaleziono zajęć'}</div>
       </div>
     );
@@ -78,7 +78,7 @@ export default function ParentClassDetails() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
+    <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
       <div className="flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-[#13ec37]/10 rounded-xl transition-colors">
           <span className="material-symbols-outlined">arrow_back</span>

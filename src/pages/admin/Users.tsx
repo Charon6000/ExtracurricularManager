@@ -170,13 +170,13 @@ export default function AdminUsers() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-black">Zarządzanie użytkownikami</h1>
           <p className="text-slate-500 mt-1">Przeglądaj, filtruj i edytuj konta użytkowników.</p>
         </div>
-        <button onClick={() => navigate('/admin/users/generate')} className="bg-[#13ec37] hover:bg-[#13ec37]/90 text-[#102213] px-5 py-2.5 rounded-full font-bold text-sm flex items-center gap-2">
-          <span className="material-symbols-outlined text-xl">person_add</span>
+        <button onClick={() => navigate('/admin/users/generate')} className="self-start sm:self-auto bg-[#13ec37] hover:bg-[#13ec37]/90 text-[#102213] px-3 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 shrink-0">
+          <span className="material-symbols-outlined text-lg sm:text-xl">person_add</span>
           Dodaj użytkownika
         </button>
       </div>

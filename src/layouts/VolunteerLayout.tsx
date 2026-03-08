@@ -27,12 +27,12 @@ export default function VolunteerLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen bg-[#f6f8f6] flex flex-col">
-      <header className="sticky top-0 z-50 bg-white border-b border-slate-200 px-6 py-4 lg:px-20 flex items-center justify-between">
+      <header className="sticky top-0 z-50 bg-white border-b border-slate-200 px-4 py-3 sm:px-5 md:px-6 lg:px-10 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <div className="size-8 bg-[#13ec37] rounded flex items-center justify-center text-[#102213]">
             <span className="material-symbols-outlined">volunteer_activism</span>
           </div>
-          <h2 className="text-xl font-bold tracking-tight">Portal Wolontariusza</h2>
+          <h2 className="text-base sm:text-lg lg:text-xl font-bold tracking-tight truncate">Portal Wolontariusza</h2>
         </div>
         <div className="flex items-center gap-4">
           <div className="hidden md:flex gap-6 mr-4">
@@ -68,7 +68,7 @@ export default function VolunteerLayout({ children }: { children: React.ReactNod
         {children}
       </main>
 
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-slate-100 px-6 pb-5 pt-3 flex justify-around items-center z-50">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-slate-100 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 flex justify-around items-center z-50">
         {BOTTOM_NAV.map(item => (
           <NavLink
             key={item.path}

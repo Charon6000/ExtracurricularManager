@@ -101,7 +101,7 @@ export default function VolunteerNewReport() {
   }
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-8 flex flex-col gap-6">
+    <div className="max-w-lg mx-auto px-4 sm:px-5 py-6 sm:py-8 flex flex-col gap-6">
       <div className="flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-[#13ec37]/10 rounded-xl transition-colors">
           <span className="material-symbols-outlined">arrow_back</span>

@@ -1,6 +1,6 @@
 export default function ParentLongAbsence() {
   return (
-    <div className="max-w-lg mx-auto px-4 py-8 flex flex-col gap-6">
+    <div className="max-w-lg mx-auto px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
       <h1 className="text-2xl font-black flex items-center gap-2">
         <span className="material-symbols-outlined text-[#13ec37]">event_busy</span>
         Dłuższa nieobecność

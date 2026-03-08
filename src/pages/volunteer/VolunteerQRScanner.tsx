@@ -51,7 +51,7 @@ export default function VolunteerQRScanner() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
-      <div className="flex items-center gap-3 p-4 bg-white border-b border-slate-200">
+      <div className="flex items-center gap-3 px-4 sm:px-5 py-4 bg-white border-b border-slate-200">
         <button
           onClick={handleBack}
           className="p-2 hover:bg-[#13ec37]/10 rounded-xl transition-colors"
@@ -65,7 +65,7 @@ export default function VolunteerQRScanner() {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center p-6">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-5 py-6">
         {error && (
           <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
             {error}

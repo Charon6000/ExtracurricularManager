@@ -26,7 +26,7 @@ export default function Login() {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#f6f8f6]">
-      <header className="flex items-center justify-between border-b border-[#13ec37]/10 px-6 py-4 md:px-20 lg:px-40 bg-[#f6f8f6]">
+      <header className="flex items-center justify-between border-b border-[#13ec37]/10 px-4 sm:px-5 md:px-10 lg:px-20 py-4 bg-[#f6f8f6]">
         <div className="flex items-center gap-3 text-slate-900">
           <div className="size-8 bg-[#13ec37] rounded flex items-center justify-center text-[#102213]">
             <span className="material-symbols-outlined font-bold">home_pin</span>
@@ -36,7 +36,7 @@ export default function Login() {
         <span className="text-sm font-medium text-slate-500">Portal Spolecznosciowy</span>
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center p-6">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-5 py-6 md:py-8">
         <div className="w-full max-w-[1000px] grid grid-cols-1 md:grid-cols-2 gap-0 items-center bg-white rounded-[2rem] shadow-xl shadow-[#13ec37]/5 overflow-hidden border border-[#13ec37]/5">
           {/* Left visual */}
           <div className="relative h-64 md:h-full min-h-[480px] w-full overflow-hidden hidden md:block">
@@ -52,7 +52,7 @@ export default function Login() {
           </div>
 
           {/* Right form */}
-          <div className="p-8 md:p-12">
+          <div className="p-6 sm:p-8 md:p-12">
             <div className="flex flex-col gap-2 mb-8">
               <h1 className="text-3xl font-black tracking-tight text-slate-900">Witaj w Domu na Skraju</h1>
               <p className="text-slate-500">Zaloguj sie, aby uzyskac dostep do swojego panelu.</p>

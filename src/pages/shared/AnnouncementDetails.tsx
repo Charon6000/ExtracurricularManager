@@ -64,12 +64,12 @@ export default function AnnouncementDetails() {
 
   const cat = CATEGORY_META[announcement?.category || 'general'] || CATEGORY_META.general;
 
-  if (loading) return <div className="max-w-2xl mx-auto px-4 py-8 text-center text-slate-400">Ładowanie...</div>;
-  if (error) return <div className="max-w-2xl mx-auto px-4 py-8 text-center text-red-500">{error}</div>;
-  if (!announcement) return <div className="max-w-2xl mx-auto px-4 py-8 text-center text-slate-400">Nie znaleziono ogłoszenia.</div>;
+  if (loading) return <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-8 text-center text-slate-400">Ładowanie...</div>;
+  if (error) return <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-8 text-center text-red-500">{error}</div>;
+  if (!announcement) return <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-8 text-center text-slate-400">Nie znaleziono ogłoszenia.</div>;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 flex flex-col gap-6">
+    <div className="max-w-2xl mx-auto px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
       <div className="flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-[#13ec37]/10 rounded-xl transition-colors">
           <span className="material-symbols-outlined">arrow_back</span>

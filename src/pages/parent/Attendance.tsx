@@ -150,7 +150,7 @@ export default function ParentAttendance() {
 
   if (loading) {
     return (
-      <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
+      <div className="max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
         <h1 className="text-3xl font-black flex items-center gap-2">
           <span className="material-symbols-outlined text-[#13ec37]">bar_chart</span>
           Frekwencja dziecka
@@ -162,7 +162,7 @@ export default function ParentAttendance() {
 
   if (error) {
     return (
-      <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
+      <div className="max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
         <h1 className="text-3xl font-black flex items-center gap-2">
           <span className="material-symbols-outlined text-[#13ec37]">bar_chart</span>
           Frekwencja dziecka
@@ -173,7 +173,7 @@ export default function ParentAttendance() {
   }
 
   return (
-    <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
+    <div className="max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 flex flex-col gap-6">
       <h1 className="text-3xl font-black flex items-center gap-2">
         <span className="material-symbols-outlined text-[#13ec37]">bar_chart</span>
         Frekwencja dziecka

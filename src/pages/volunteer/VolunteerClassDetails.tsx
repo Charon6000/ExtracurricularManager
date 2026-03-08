@@ -73,28 +73,28 @@ export default function VolunteerClassDetails() {
 
   if (loading) {
     return (
-      <div className="px-4 py-8 max-w-lg mx-auto">
+      <div className="px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 max-w-lg mx-auto">
         <p className="text-slate-400">Ładowanie...</p>
       </div>
     );
   }
   if (error) {
     return (
-      <div className="px-4 py-8 max-w-lg mx-auto">
+      <div className="px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 max-w-lg mx-auto">
         <p className="text-red-500">{error}</p>
       </div>
     );
   }
   if (!classData) {
     return (
-      <div className="px-4 py-8 max-w-lg mx-auto">
+      <div className="px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 max-w-lg mx-auto">
         <p className="text-slate-400">Nie znaleziono zajęć.</p>
       </div>
     );
   }
 
   return (
-    <div className="px-4 py-8 max-w-lg mx-auto flex flex-col gap-6">
+    <div className="px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8 max-w-lg mx-auto flex flex-col gap-6">
       <div className="flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-[#13ec37]/10 rounded-xl transition-colors">
           <span className="material-symbols-outlined">arrow_back</span>

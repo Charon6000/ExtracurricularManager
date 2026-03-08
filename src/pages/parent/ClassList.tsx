@@ -139,7 +139,7 @@ export default function ParentClassList() {
 
   if (loading) {
     return (
-      <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8">
+      <div className="max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8">
         <div className="text-center text-slate-400 py-12">Ładowanie...</div>
       </div>
     );
@@ -147,14 +147,14 @@ export default function ParentClassList() {
 
   if (error) {
     return (
-      <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8">
+      <div className="max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8">
         <div className="text-center text-red-500 py-12">{error}</div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8">
+    <div className="max-w-[960px] mx-auto px-4 sm:px-5 md:px-6 lg:px-10 py-5 sm:py-6 md:py-8">
       <h1 className="text-3xl font-black mb-6 flex items-center gap-2">
         <span className="material-symbols-outlined text-[#13ec37]">auto_stories</span>
         Lista zapisanych zajęć
