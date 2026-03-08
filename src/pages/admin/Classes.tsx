@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const CLASSES = [
+interface ClassItem {
+  id: string;
+  name: string;
+  volunteer: string;
+  time: string;
+  room: string;
+  day: string;
+  students: number;
+  maxStudents: number;
+  status: string;
+  category: string;
+}
+
+const CLASSES: ClassItem[] = [
   { id: '1', name: 'Warsztaty Matematyczne', volunteer: 'Anna Nowak', time: '15:30 – 17:00', room: 'Sala 204', day: 'Poniedziałek', students: 8, maxStudents: 12, status: 'active', category: 'education' },
   { id: '2', name: 'Klub Informatyka', volunteer: 'Piotr Kowalski', time: '17:00 – 18:30', room: 'Laboratorium', day: 'Wtorek', students: 10, maxStudents: 10, status: 'full', category: 'education' },
   { id: '3', name: 'Język Angielski B1', volunteer: 'Marta Wiśniewska', time: '16:00 – 17:30', room: 'Sala 102', day: 'Środa', students: 6, maxStudents: 8, status: 'active', category: 'education' },
@@ -15,14 +28,70 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
   no_volunteer: { label: 'Brak opiekuna', color: 'bg-red-100 text-red-600' },
 };
 
+const DAYS = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
+const CATEGORIES = [
+  { value: 'education', label: 'Edukacja' },
+  { value: 'arts', label: 'Sztuka' },
+  { value: 'sports', label: 'Sport' },
+  { value: 'therapy', label: 'Terapia' },
+  { value: 'events', label: 'Wydarzenia' },
+];
+
 export default function AdminClasses() {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
+  const [classes, setClasses] = useState<ClassItem[]>(CLASSES);
+  const [editingClass, setEditingClass] = useState<ClassItem | null>(null);
+  const [editForm, setEditForm] = useState({
+    name: '',
+    volunteer: '',
+    time: '',
+    room: '',
+    day: '',
+    maxStudents: 0,
+    category: '',
+  });
+  const [loading, setLoading] = useState(false);
 
-  const filtered = CLASSES.filter(c =>
+  const filtered = classes.filter(c =>
     c.name.toLowerCase().includes(search.toLowerCase()) ||
     c.volunteer.toLowerCase().includes(search.toLowerCase())
   );
+
+  const handleEdit = (classItem: ClassItem) => {
+    setEditingClass(classItem);
+    setEditForm({
+      name: classItem.name,
+      volunteer: classItem.volunteer,
+      time: classItem.time,
+      room: classItem.room,
+      day: classItem.day,
+      maxStudents: classItem.maxStudents,
+      category: classItem.category,
+    });
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editingClass) return;
+    setLoading(true);
+    try {
+      // TODO: Update in Supabase
+      // const { error } = await supabase.from('classes').update(editForm).eq('id', editingClass.id);
+      // if (error) throw error;
+
+      // For now, update local state
+      setClasses(classes.map(c =>
+        c.id === editingClass.id
+          ? { ...c, ...editForm }
+          : c
+      ));
+      setEditingClass(null);
+    } catch (error) {
+      alert('Błąd podczas aktualizacji danych zajęć');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -80,10 +149,118 @@ export default function AdminClasses() {
               <button onClick={e => { e.stopPropagation(); navigate(`/admin/classes/${c.id}`); }} className="p-2 text-slate-400 hover:text-[#13ec37] transition-colors">
                 <span className="material-symbols-outlined">visibility</span>
               </button>
+              <button onClick={e => { e.stopPropagation(); handleEdit(c); }} className="p-2 text-slate-400 hover:text-blue-500 transition-colors">
+                <span className="material-symbols-outlined">edit</span>
+              </button>
             </div>
           </div>
         ))}
       </div>
+
+      {/* Edit Modal */}
+      {editingClass && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-black">Edytuj zajęcia</h2>
+              <button onClick={() => setEditingClass(null)} className="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <div className="flex flex-col gap-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Nazwa zajęć</label>
+                <input
+                  type="text"
+                  value={editForm.name}
+                  onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Wolontariusz</label>
+                <input
+                  type="text"
+                  value={editForm.volunteer}
+                  onChange={(e) => setEditForm({ ...editForm, volunteer: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Czas</label>
+                  <input
+                    type="text"
+                    value={editForm.time}
+                    onChange={(e) => setEditForm({ ...editForm, time: e.target.value })}
+                    placeholder="15:30 – 17:00"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Sala</label>
+                  <input
+                    type="text"
+                    value={editForm.room}
+                    onChange={(e) => setEditForm({ ...editForm, room: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Dzień</label>
+                  <select
+                    value={editForm.day}
+                    onChange={(e) => setEditForm({ ...editForm, day: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                  >
+                    {DAYS.map(day => (
+                      <option key={day} value={day}>{day}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Maksymalna liczba uczniów</label>
+                  <input
+                    type="number"
+                    value={editForm.maxStudents}
+                    onChange={(e) => setEditForm({ ...editForm, maxStudents: parseInt(e.target.value) || 0 })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Kategoria</label>
+                <select
+                  value={editForm.category}
+                  onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
+                >
+                  {CATEGORIES.map(cat => (
+                    <option key={cat.value} value={cat.value}>{cat.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex gap-3 mt-6">
+                <button
+                  onClick={() => setEditingClass(null)}
+                  className="flex-1 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors"
+                >
+                  Anuluj
+                </button>
+                <button
+                  onClick={handleSaveEdit}
+                  disabled={loading}
+                  className="flex-1 py-2.5 bg-[#13ec37] text-[#102213] font-bold rounded-xl hover:bg-[#13ec37]/90 transition-colors disabled:opacity-50"
+                >
+                  {loading ? 'Zapisywanie...' : 'Zapisz'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
