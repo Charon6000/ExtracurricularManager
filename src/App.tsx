@@ -9,7 +9,6 @@ import VolunteerLayout from './layouts/VolunteerLayout';
 // Auth
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/auth/Login';
-import Activate from './pages/auth/Activate';
 
 // Admin pages
 import AdminDashboard from './pages/admin/Dashboard';
@@ -98,8 +97,6 @@ export default function App() {
           {/* Public */}
           <Route path="/" element={<RootRedirect />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/activate/:token" element={<Activate />} />
-          <Route path="/activate" element={<Activate />} />
 
           {/* Admin */}
           <Route path="/admin" element={<Admin page={<AdminDashboard />} />} />

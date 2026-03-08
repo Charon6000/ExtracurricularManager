@@ -1,19 +1,67 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '../../lib/supabase';
 
 export default function AdminGenerateUser() {
   const navigate = useNavigate();
   const [role, setRole] = useState<'parent' | 'volunteer'>('parent');
-  const [form, setForm] = useState<Record<string, string>>({ firstName: '', lastName: '', email: '', phone: '' });
-  const [generated, setGenerated] = useState<{ login: string; password: string; link: string } | null>(null);
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '' });
+  const [generated, setGenerated] = useState<{ login: string; password: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleGenerate = (e: React.FormEvent) => {
+  const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
-    setGenerated({
-      login: form.email || `${form.firstName.toLowerCase()}.${form.lastName.toLowerCase()}@domskraju.pl`,
-      password: Math.random().toString(36).slice(2, 10),
-      link: `https://domskraju.pl/activate/${Math.random().toString(36).slice(2, 16)}`,
+    setError(null);
+    setSubmitting(true);
+
+    const defaultEmail = `${form.firstName.toLowerCase().trim()}.${form.lastName.toLowerCase().trim()}@domskraju.pl`;
+    const email = (form.email || defaultEmail).trim().toLowerCase();
+    const {
+      data: { session },
+      error: sessionError,
+    } = await supabase.auth.getSession();
+
+    if (sessionError || !session?.access_token) {
+      setError('Brak aktywnej sesji. Zaloguj się ponownie.');
+      setSubmitting(false);
+      return;
+    }
+
+    const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-create-user`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email,
+        phone: form.phone.trim() || null,
+        role,
+      }),
     });
+
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      setError(payload?.error || `Nie udalo sie utworzyc konta (${response.status}).`);
+      setSubmitting(false);
+      return;
+    }
+
+    const password = payload?.password as string | undefined;
+    const login = payload?.email as string | undefined;
+    if (!password || !login) {
+      setError('Backend nie zwrocil danych logowania.');
+      setSubmitting(false);
+      return;
+    }
+
+    setGenerated({ login, password });
+    window.alert(`Konto utworzone.\n\nLogin: ${login}\nHaslo: ${password}`);
+    setSubmitting(false);
   };
 
   return (
@@ -24,12 +72,11 @@ export default function AdminGenerateUser() {
         </button>
         <div>
           <h1 className="text-3xl font-black">Generowanie użytkownika</h1>
-          <p className="text-slate-500">Utwórz konto i wyślij link aktywacyjny.</p>
+          <p className="text-slate-500">Utwórz konto przez backend i pokaż hasło w popupie.</p>
         </div>
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-200 p-6">
-        {/* Role selector */}
         <div className="flex gap-3 mb-6">
           {(['parent', 'volunteer'] as const).map(r => (
             <button
@@ -57,7 +104,7 @@ export default function AdminGenerateUser() {
                   <input
                     type="text"
                     placeholder={f.placeholder}
-                    value={form[f.key]}
+                    value={(form as any)[f.key]}
                     onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
                   />
@@ -91,9 +138,12 @@ export default function AdminGenerateUser() {
               />
             </div>
           </div>
-          <button type="submit" className="mt-2 bg-[#13ec37] text-[#102213] font-bold py-3.5 rounded-xl hover:brightness-105 transition-all flex items-center justify-center gap-2">
+          {error && (
+            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium">{error}</div>
+          )}
+          <button type="submit" disabled={submitting} className="mt-2 bg-[#13ec37] text-[#102213] font-bold py-3.5 rounded-xl hover:brightness-105 transition-all flex items-center justify-center gap-2 disabled:opacity-60">
             <span className="material-symbols-outlined">add_circle</span>
-            Generuj konto i link aktywacyjny
+            {submitting ? 'Generowanie...' : 'Generuj konto i hasło'}
           </button>
         </form>
 
@@ -106,14 +156,6 @@ export default function AdminGenerateUser() {
             <div className="space-y-2 text-sm">
               <div className="flex gap-2"><span className="text-slate-500 font-medium w-24">Login:</span><code className="font-bold">{generated.login}</code></div>
               <div className="flex gap-2"><span className="text-slate-500 font-medium w-24">Hasło:</span><code className="font-bold">{generated.password}</code></div>
-              <div className="mt-3 p-3 bg-white rounded-xl border border-slate-200">
-                <p className="text-xs text-slate-400 font-bold uppercase mb-1">Link aktywacyjny</p>
-                <p className="text-xs break-all text-[#13ec37] font-medium">{generated.link}</p>
-              </div>
-              <button onClick={() => alert('Wyślij na email button clicked')} className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 bg-[#102213] text-white rounded-xl font-bold text-sm hover:opacity-90 transition-all">
-                <span className="material-symbols-outlined text-lg">send</span>
-                Wyślij na email
-              </button>
             </div>
           </div>
         )}
