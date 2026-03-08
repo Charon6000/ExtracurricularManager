@@ -56,7 +56,7 @@ export default function AdminSchedule() {
         </div>
         <div className="flex bg-slate-100 p-1 rounded-lg gap-0.5">
           {['Tygodniowy', 'Dzienny', 'Lista'].map((v, i) => (
-            <button key={v} className={`px-4 py-2 rounded-md text-sm font-semibold transition-all ${i === 0 ? 'bg-white shadow-sm font-bold text-slate-900' : 'text-slate-500 hover:text-[#13ec37]'}`}>{v}</button>
+            <button key={v} onClick={() => alert(`${v} tab clicked`)} className={`px-4 py-2 rounded-md text-sm font-semibold transition-all ${i === 0 ? 'bg-white shadow-sm font-bold text-slate-900' : 'text-slate-500 hover:text-[#13ec37]'}`}>{v}</button>
           ))}
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function AdminSchedule() {
                   </div>
                   <div className="flex items-center justify-between mt-3">
                     <span className="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-current/20">{ev.kids} kids</span>
-                    <button className="text-slate-400 hover:text-[#13ec37]"><span className="material-symbols-outlined text-sm">more_vert</span></button>
+                    <button onClick={() => alert('More options button clicked')} className="text-slate-400 hover:text-[#13ec37]"><span className="material-symbols-outlined text-sm">more_vert</span></button>
                   </div>
                 </div>
               )) : <div className="h-full bg-slate-50/30 rounded-lg" />}

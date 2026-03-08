@@ -38,7 +38,7 @@ export default function ParentClassDetails() {
             ))}
           </div>
           <div className="flex gap-3">
-            <button className="flex-1 py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
+            <button onClick={() => alert('Potwierdź obecność button clicked')} className="flex-1 py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
               <span className="material-symbols-outlined">check_circle</span>
               Potwierdź obecność
             </button>

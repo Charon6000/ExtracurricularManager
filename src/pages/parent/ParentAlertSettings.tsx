@@ -26,7 +26,7 @@ export default function ParentAlertSettings() {
           </div>
         ))}
       </div>
-      <button className="self-start bg-[#13ec37] text-[#102213] font-bold px-8 py-3 rounded-xl hover:brightness-105 transition-all">
+      <button onClick={() => alert('Zapisz ustawienia button clicked')} className="self-start bg-[#13ec37] text-[#102213] font-bold px-8 py-3 rounded-xl hover:brightness-105 transition-all">
         Zapisz ustawienia
       </button>
     </div>

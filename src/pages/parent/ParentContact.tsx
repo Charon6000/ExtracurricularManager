@@ -20,7 +20,7 @@ export default function ParentContact() {
           <label className="text-sm font-semibold text-slate-700">Wiadomość</label>
           <textarea rows={5} placeholder="Twoja wiadomość..." className="py-3 px-4 rounded-xl border border-slate-200 focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none resize-none" />
         </div>
-        <button className="bg-[#13ec37] text-[#102213] font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+        <button onClick={() => alert('Wyślij wiadomość button clicked')} className="bg-[#13ec37] text-[#102213] font-bold py-3 rounded-xl flex items-center justify-center gap-2">
           <span className="material-symbols-outlined">send</span>
           Wyślij wiadomość
         </button>

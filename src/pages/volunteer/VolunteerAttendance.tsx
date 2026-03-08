@@ -49,7 +49,7 @@ export default function VolunteerAttendance() {
           ))}
         </div>
         <div className="p-5">
-          <button className="w-full bg-[#13ec37] text-[#102213] font-bold py-3 rounded-xl hover:brightness-105 transition-all">
+          <button onClick={() => alert('Zapisz obecność button clicked')} className="w-full bg-[#13ec37] text-[#102213] font-bold py-3 rounded-xl hover:brightness-105 transition-all">
             Zapisz obecność
           </button>
         </div>

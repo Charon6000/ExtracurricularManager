@@ -30,7 +30,7 @@ export default function AnnouncementDetails() {
         <div className="p-4 bg-[#13ec37]/10 rounded-xl border border-[#13ec37]/20">
           <p className="text-sm font-bold text-[#102213]">📅 Sobota, 25 maja 2024 • 10:00–13:00 • Pracownia Plastyczna</p>
         </div>
-        <button className="w-full py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
+        <button onClick={() => alert('Zarejestruj się button clicked')} className="w-full py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
           <span className="material-symbols-outlined">how_to_reg</span>
           Zarejestruj się
         </button>

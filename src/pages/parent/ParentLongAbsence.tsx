@@ -24,7 +24,7 @@ export default function ParentLongAbsence() {
           <label className="text-sm font-semibold text-slate-700">Przyczyna</label>
           <textarea rows={4} placeholder="Opisz przyczynę dłuższej nieobecności..." className="py-3 px-4 rounded-xl border border-slate-200 focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none resize-none" />
         </div>
-        <button className="w-full py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
+        <button onClick={() => alert('Wyślij wniosek button clicked')} className="w-full py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
           <span className="material-symbols-outlined">send</span>
           Wyślij wniosek
         </button>

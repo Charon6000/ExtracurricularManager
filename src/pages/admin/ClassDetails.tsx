@@ -91,7 +91,7 @@ export default function AdminClassDetails() {
             <span className="material-symbols-outlined">notifications</span>
             Wyślij alert
           </button>
-          <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-slate-200 transition-colors">
+          <button onClick={() => alert('Edytuj button clicked')} className="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-slate-200 transition-colors">
             <span className="material-symbols-outlined">edit</span>
             Edytuj
           </button>

@@ -110,7 +110,7 @@ export default function AdminGenerateUser() {
                 <p className="text-xs text-slate-400 font-bold uppercase mb-1">Link aktywacyjny</p>
                 <p className="text-xs break-all text-[#13ec37] font-medium">{generated.link}</p>
               </div>
-              <button className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 bg-[#102213] text-white rounded-xl font-bold text-sm hover:opacity-90 transition-all">
+              <button onClick={() => alert('Wyślij na email button clicked')} className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 bg-[#102213] text-white rounded-xl font-bold text-sm hover:opacity-90 transition-all">
                 <span className="material-symbols-outlined text-lg">send</span>
                 Wyślij na email
               </button>

@@ -69,7 +69,7 @@ export default function AdminAddAnnouncement() {
           <button onClick={() => navigate(-1)} className="flex-1 py-3 rounded-xl border-2 border-slate-200 font-bold text-slate-600 hover:border-slate-300 transition-all">
             Anuluj
           </button>
-          <button className="flex-1 py-3 rounded-xl bg-[#13ec37] text-[#102213] font-bold hover:brightness-105 transition-all flex items-center justify-center gap-2">
+          <button onClick={() => alert('Opublikuj button clicked')} className="flex-1 py-3 rounded-xl bg-[#13ec37] text-[#102213] font-bold hover:brightness-105 transition-all flex items-center justify-center gap-2">
             <span className="material-symbols-outlined">send</span>
             Opublikuj
           </button>

@@ -56,7 +56,7 @@ import VolunteerAttendance from './pages/volunteer/VolunteerAttendance';
 import VolunteerSchedule from './pages/volunteer/VolunteerSchedule';
 import VolunteerAnnouncements from './pages/volunteer/VolunteerAnnouncements';
 import VolunteerReportAbsence from './pages/volunteer/VolunteerReportAbsence';
-import AlertExamples from './components/tests/AlertExamples';
+import AlertExamples from './components/testowane/AlertExamples';
 
 function RootRedirect() {
   const { isAuthenticated, user } = useAuth();

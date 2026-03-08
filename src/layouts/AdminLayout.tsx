@@ -90,7 +90,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             />
           </div>
           <div className="flex items-center gap-3">
-            <button className="size-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-[#13ec37]/20 transition-colors">
+            <button onClick={() => alert('Notification bell clicked')} className="size-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-[#13ec37]/20 transition-colors">
               <span className="material-symbols-outlined">notifications</span>
             </button>
             <div className="text-right">
