@@ -11,13 +11,14 @@ const NAV = [
   { label: 'Grafik', icon: 'calendar_month', path: '/volunteer/schedule' },
   { label: 'Raporty', icon: 'description', path: '/volunteer/reports' },
   { label: 'Ogłoszenia', icon: 'campaign', path: '/volunteer/announcements' },
+  { label: 'Wiadomości', icon: 'chat', path: '/volunteer/messages' },
   { label: 'Forum', icon: 'forum', path: '/volunteer/forum' },
 ];
 
 const BOTTOM_NAV = [
   { label: 'Dashboard', icon: 'dashboard', path: '/volunteer' },
   { label: 'Grafik', icon: 'calendar_month', path: '/volunteer/schedule' },
-  { label: 'Kontakt', icon: 'chat_bubble', path: '/volunteer/announcements' },
+  { label: 'Kontakt', icon: 'chat_bubble', path: '/volunteer/messages' },
   { label: 'Opcje', icon: 'settings', path: '/volunteer/settings' },
 ];
 

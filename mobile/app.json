@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Dom na Skraju",
+    "slug": "dom-na-skraju-mobile",
+    "scheme": "domnaskraju",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "pl.domnaskraju.mobile"
+    },
+    "android": {
+      "package": "pl.domnaskraju.mobile",
+      "edgeToEdgeEnabled": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "CHANGE_ME_AFTER_EAS_INIT"
+      }
+    }
+  }
+}

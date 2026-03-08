@@ -32,6 +32,7 @@ import AdminSettings from './pages/admin/SystemSettings';
 // Shared
 import Forum from './pages/shared/Forum';
 import AnnouncementDetails from './pages/shared/AnnouncementDetails';
+import Messages from './pages/shared/Messages';
 
 // Parent pages
 import ParentDashboard from './pages/parent/Dashboard';
@@ -41,7 +42,6 @@ import ParentClassDetails from './pages/parent/ClassDetails';
 import ParentReportAbsence from './pages/parent/ReportAbsence';
 import ParentAttendance from './pages/parent/Attendance';
 import ParentAnnouncements from './pages/parent/ParentAnnouncements';
-import ParentContact from './pages/parent/ParentContact';
 import ParentAlertSettings from './pages/parent/ParentAlertSettings';
 import ParentLongAbsence from './pages/parent/ParentLongAbsence';
 
@@ -120,6 +120,7 @@ export default function App() {
           <Route path="/admin/volunteers" element={<Admin page={<AdminVolunteers />} />} />
           <Route path="/admin/ai-schedule" element={<Admin page={<AdminAISchedule />} />} />
           <Route path="/admin/forum" element={<Admin page={<Forum />} />} />
+          <Route path="/admin/messages" element={<Admin page={<Messages />} />} />
           <Route path="/admin/settings" element={<Admin page={<AdminSettings />} />} />
 
           {/* Parent */}
@@ -133,7 +134,7 @@ export default function App() {
           <Route path="/parent/announcements" element={<Parent page={<ParentAnnouncements />} />} />
           <Route path="/parent/announcements/:id" element={<Parent page={<AnnouncementDetails />} />} />
           <Route path="/parent/forum" element={<Parent page={<Forum />} />} />
-          <Route path="/parent/contact" element={<Parent page={<ParentContact />} />} />
+          <Route path="/parent/contact" element={<Parent page={<Messages />} />} />
           <Route path="/parent/alert-settings" element={<Parent page={<ParentAlertSettings />} />} />
 
           {/* Volunteer */}
@@ -149,6 +150,7 @@ export default function App() {
           <Route path="/volunteer/schedule" element={<Volunteer page={<VolunteerSchedule />} />} />
           <Route path="/volunteer/announcements" element={<Volunteer page={<VolunteerAnnouncements />} />} />
           <Route path="/volunteer/forum" element={<Volunteer page={<Forum />} />} />
+          <Route path="/volunteer/messages" element={<Volunteer page={<Messages />} />} />
           <Route path="/volunteer/absence" element={<Volunteer page={<VolunteerReportAbsence />} />} />
 
           {/* Testy */}

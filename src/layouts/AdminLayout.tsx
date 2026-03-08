@@ -14,6 +14,7 @@ const NAV = [
   { label: 'Ogłoszenia', icon: 'campaign', path: '/admin/announcements' },
   { label: 'Rodzice', icon: 'family_restroom', path: '/admin/parents' },
   { label: 'Wolontariusze', icon: 'volunteer_activism', path: '/admin/volunteers' },
+  { label: 'Wiadomości', icon: 'chat', path: '/admin/messages' },
   { label: 'AI Grafik', icon: 'auto_awesome', path: '/admin/ai-schedule' },
   { label: 'Forum', icon: 'forum', path: '/admin/forum' },
   { label: 'Ustawienia', icon: 'settings', path: '/admin/settings' },
