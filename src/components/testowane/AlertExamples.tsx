@@ -13,7 +13,7 @@ export default function AlertExamples({ name }: { name: string }) {
               <AlertCard 
                 variant="attendance"
                 title="Zajęcia z robotyki"
-                description={`Czy ${name} weźmie udział w dzisiejszych warsztatach o 15:30? Budujemy wielkiego pająka!`}
+                description={`Czy ${name} weźmie udział w dzisiejszych warsztatach o 15:30? `}
                 actionLabel="Tak, będzie!"
                 onAction={() => handleAttendance(true)}
                 secondaryActionLabel="Niestety nie"
@@ -23,10 +23,10 @@ export default function AlertExamples({ name }: { name: string }) {
               {/* Ważne info - wariant błękitny */}
               <AlertCard 
                 variant="info"
-                title="Nowy jadłospis"
-                description="W menu na ten tydzień pojawiły się pyszne naleśniki z owocami! Sprawdź szczegóły w zakładce Kuchnia."
-                actionLabel="Zobacz menu"
-                onAction={() => alert('Przejście do menu!')}
+                title="Zmiana sali"
+                description="Dzisiejsze zajęcia odbędą się w sali 101 zamiast 202. Prosimy o punktualność!"
+                actionLabel="Rozumiem"
+                onAction={() => alert('Wiadomość potwierdzona!')}
               />
             </div>
     );
