@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
+import { triggerHappyConfetti } from '../../components/AttendanceAnimations';
 
 const DAY_NAMES = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
 
@@ -11,6 +12,7 @@ export default function ParentClassDetails() {
   const [cls, setCls] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [absenceShaking, setAbsenceShaking] = useState(false);
 
   useEffect(() => {
     if (!id) {
@@ -63,6 +65,18 @@ export default function ParentClassDetails() {
   const timeStr = cls.time ? `${cls.time.slice(0, 5)}${cls.end_time ? ' – ' + cls.end_time.slice(0, 5) : ''}` : '—';
   const dayStr = cls.day_of_week !== null ? DAY_NAMES[cls.day_of_week] : '—';
 
+  const handleConfirmAttendance = () => {
+    triggerHappyConfetti();
+  };
+
+  const handleReportAbsence = () => {
+    setAbsenceShaking(true);
+    setTimeout(() => {
+      setAbsenceShaking(false);
+      navigate('/parent/absence');
+    }, 500);
+  };
+
   return (
     <div className="max-w-2xl mx-auto px-4 md:px-10 py-8 flex flex-col gap-6">
       <div className="flex items-center gap-3">
@@ -98,11 +112,14 @@ export default function ParentClassDetails() {
             ))}
           </div>
           <div className="flex gap-3">
-            <button className="flex-1 py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
+            <button onClick={handleConfirmAttendance} className="flex-1 py-3 bg-[#13ec37] text-[#102213] font-bold rounded-xl flex items-center justify-center gap-2">
               <span className="material-symbols-outlined">check_circle</span>
               Potwierdź obecność
             </button>
-            <button onClick={() => navigate('/parent/absence')} className="flex-1 py-3 bg-rose-100 text-rose-600 font-bold rounded-xl flex items-center justify-center gap-2">
+            <button
+              onClick={handleReportAbsence}
+              className={`flex-1 py-3 bg-red-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-red-600 transition-colors ${absenceShaking ? 'animate-shake' : ''}`}
+            >
               <span className="material-symbols-outlined">cancel</span>
               Zgłoś nieobecność
             </button>

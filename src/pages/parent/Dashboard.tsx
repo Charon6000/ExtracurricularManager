@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { triggerHappyConfetti } from '../../components/AttendanceAnimations';
 
 const ANNOUNCEMENTS = [
   { icon: 'palette', color: 'bg-[#13ec37]/10 text-[#13ec37]', title: 'Nowe warsztaty weekendowe', desc: 'Rejestracja otwarta na sobotnią plastykę.', time: '2h temu' },
@@ -8,6 +10,19 @@ const ANNOUNCEMENTS = [
 
 export default function ParentDashboard() {
   const navigate = useNavigate();
+  const [absenceShaking, setAbsenceShaking] = useState(false);
+
+  const handleConfirmAttendance = () => {
+    triggerHappyConfetti();
+  };
+
+  const handleReportAbsence = () => {
+    setAbsenceShaking(true);
+    setTimeout(() => {
+      setAbsenceShaking(false);
+      navigate('/parent/absence');
+    }, 500);
+  };
 
   return (
     <div className="max-w-[960px] mx-auto px-4 md:px-10 py-8">
@@ -49,11 +64,14 @@ export default function ParentDashboard() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-3 mt-6">
-                <button onClick={() => alert('Potwierdź obecność button clicked')} className="flex-1 flex min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-6 bg-[#13ec37] text-[#102213] font-bold transition-transform active:scale-95 shadow-lg shadow-[#13ec37]/20">
+                <button onClick={handleConfirmAttendance} className="flex-1 flex min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-6 bg-[#13ec37] text-[#102213] font-bold transition-transform active:scale-95 shadow-lg shadow-[#13ec37]/20">
                   <span className="material-symbols-outlined">check_circle</span>
                   Potwierdź obecność
                 </button>
-                <button onClick={() => navigate('/parent/absence')} className="flex-1 flex min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-6 bg-rose-100 text-rose-600 font-bold transition-transform active:scale-95">
+                <button
+                  onClick={handleReportAbsence}
+                  className={`flex-1 flex min-w-[140px] items-center justify-center gap-2 rounded-full h-12 px-6 bg-red-500 text-white font-bold transition-colors active:scale-95 hover:bg-red-600 ${absenceShaking ? 'animate-shake' : ''}`}
+                >
                   <span className="material-symbols-outlined">cancel</span>
                   Zgłoś nieobecność
                 </button>
