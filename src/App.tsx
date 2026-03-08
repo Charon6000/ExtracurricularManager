@@ -56,6 +56,7 @@ import VolunteerAttendance from './pages/volunteer/VolunteerAttendance';
 import VolunteerSchedule from './pages/volunteer/VolunteerSchedule';
 import VolunteerAnnouncements from './pages/volunteer/VolunteerAnnouncements';
 import VolunteerReportAbsence from './pages/volunteer/VolunteerReportAbsence';
+import AlertExamples from './components/tests/AlertExamples';
 
 function RootRedirect() {
   const { isAuthenticated, user } = useAuth();
@@ -146,6 +147,9 @@ export default function App() {
           <Route path="/volunteer/announcements" element={<Volunteer page={<VolunteerAnnouncements />} />} />
           <Route path="/volunteer/forum" element={<Volunteer page={<Forum />} />} />
           <Route path="/volunteer/absence" element={<Volunteer page={<VolunteerReportAbsence />} />} />
+
+          {/* Testy */}
+          <Route path="/test/alerty" element={<AlertExamples name="Staś" />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

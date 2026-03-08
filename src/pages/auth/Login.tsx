@@ -24,8 +24,8 @@ export default function Login() {
         const { role } = JSON.parse(stored);
         navigate(ROLE_PATHS[role as keyof typeof ROLE_PATHS] ?? '/volunteer');
       }
-    } catch (err: any) {
-      setError(err.message || 'Błąd logowania');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Błąd logowania');
     } finally {
       setLoading(false);
     }

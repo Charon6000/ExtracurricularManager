@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 export default function AdminGenerateUser() {
   const navigate = useNavigate();
   const [role, setRole] = useState<'parent' | 'volunteer'>('parent');
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '' });
+  const [form, setForm] = useState<Record<string, string>>({ firstName: '', lastName: '', email: '', phone: '' });
   const [generated, setGenerated] = useState<{ login: string; password: string; link: string } | null>(null);
 
   const handleGenerate = (e: React.FormEvent) => {
@@ -57,7 +57,7 @@ export default function AdminGenerateUser() {
                   <input
                     type="text"
                     placeholder={f.placeholder}
-                    value={(form as any)[f.key]}
+                    value={form[f.key]}
                     onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-[#13ec37] focus:ring-2 focus:ring-[#13ec37]/30 outline-none"
                   />

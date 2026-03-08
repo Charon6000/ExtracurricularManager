@@ -1,6 +1,15 @@
 import { useParams, useNavigate } from 'react-router-dom';
 
-const STUDENT_DATA = {
+const STUDENT_DATA: Record<string, {
+  name: string;
+  grade: string;
+  parent: string;
+  parentPhone: string;
+  volunteer: string;
+  attendance: number;
+  classes: string[];
+  notes: string;
+}> = {
   '1': { name: 'Adam Nowak', grade: 'Klasa 8', parent: 'Jan Nowak', parentPhone: '+48 123 456 789', volunteer: 'Marek Wiśniak', attendance: 92, classes: ['Matematyka', 'Fizyka'], notes: 'Uczeń bardzo zdolny, wymaga dodatkowych wyzwań.' },
   '2': { name: 'Zosia Kowalska', grade: 'Klasa 6', parent: 'Ewa Kowalska', parentPhone: '+48 987 654 321', volunteer: 'Anna Nowak', attendance: 87, classes: ['Angielski', 'Plastyka'], notes: 'Dobra postawa, aktywna na zajęciach.' },
 };
@@ -8,7 +17,7 @@ const STUDENT_DATA = {
 export default function AdminStudentDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const student = (STUDENT_DATA as any)[id || '1'] || STUDENT_DATA['1'];
+  const student = STUDENT_DATA[id || '1'] || STUDENT_DATA['1'];
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl">

@@ -2,7 +2,19 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { AlertCard } from '../shared/AlertCard';
 
-const CLASSES_DATA = {
+const CLASSES_DATA: Record<string, {
+  id: string;
+  name: string;
+  volunteer: string;
+  time: string;
+  room: string;
+  day: string;
+  students: number;
+  maxStudents: number;
+  status: string;
+  category: string;
+  description: string;
+}> = {
   '1': { id: '1', name: 'Warsztaty Matematyczne', volunteer: 'Anna Nowak', time: '15:30 – 17:00', room: 'Sala 204', day: 'Poniedziałek', students: 8, maxStudents: 12, status: 'active', category: 'education', description: 'Warsztaty poświęcone rozwiązywaniu problemów matematycznych i logice.' },
   '2': { id: '2', name: 'Klub Informatyka', volunteer: 'Piotr Kowalski', time: '17:00 – 18:30', room: 'Laboratorium', day: 'Wtorek', students: 10, maxStudents: 10, status: 'full', category: 'education', description: 'Zajęcia z programowania i technologii informatycznych.' },
   '3': { id: '3', name: 'Język Angielski B1', volunteer: 'Marta Wiśniewska', time: '16:00 – 17:30', room: 'Sala 102', day: 'Środa', students: 6, maxStudents: 8, status: 'active', category: 'education', description: 'Kurs języka angielskiego na poziomie B1.' },
@@ -19,7 +31,7 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
 export default function AdminClassDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const classData = (CLASSES_DATA as any)[id || '1'] || CLASSES_DATA['1'];
+  const classData = CLASSES_DATA[id || '1'] || CLASSES_DATA['1'];
   const [showAlert, setShowAlert] = useState(false);
 
   return (

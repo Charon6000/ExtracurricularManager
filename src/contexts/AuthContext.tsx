@@ -15,10 +15,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return stored ? JSON.parse(stored) : null;
   });
 
-  const login = useCallback(async (email: string, _password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     const found = MOCK_USERS[email.toLowerCase()];
     if (!found) throw new Error('Nieprawidłowy email lub hasło');
-    const { password: _pw, ...userData } = found;
+    const { password: pw, ...userData } = found;
+    if (pw !== password) throw new Error('Nieprawidłowy email lub hasło');
     setUser(userData);
     localStorage.setItem('dns_user', JSON.stringify(userData));
   }, []);
@@ -35,6 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth(): AuthState {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
