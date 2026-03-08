@@ -1,8 +1,10 @@
 // Admin QR Code page
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { QRCodeSVG } from 'qrcode.react';
 
 export default function AdminQRCode() {
   const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
   return (
     <div className="max-w-md flex flex-col gap-6">
       <div className="flex items-center gap-3">
@@ -10,13 +12,15 @@ export default function AdminQRCode() {
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
         <div>
-          <h1 className="text-2xl font-black">QR Kod zajęć</h1>
+          <h1 className="text-2xl font-black">
+            QR Code
+          </h1>
           <p className="text-slate-500">Warsztaty Matematyczne • 15:30</p>
         </div>
       </div>
       <div className="bg-white rounded-2xl border border-slate-200 p-8 flex flex-col items-center gap-6">
-        <div className="size-56 bg-slate-100 rounded-2xl flex items-center justify-center border-4 border-[#13ec37]/20">
-          <span className="material-symbols-outlined text-slate-300" style={{ fontSize: '120px' }}>qr_code_2</span>
+        <div className="size-56 bg-white rounded-2xl flex items-center justify-center border-4 border-[#13ec37]/20">
+          <QRCodeSVG value={`http://localhost:5173/admin/classes/${id}/qr`} size={200} bgColor="#ffffff" fgColor="#000000" />
         </div>
         <div className="text-center">
           <p className="font-black text-xl">Warsztaty Matematyczne</p>
