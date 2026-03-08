@@ -7,7 +7,7 @@ interface TodayClass {
   id: string;
   time: string;
   name: string;
-  // student: string;
+  student: string;
   room: string;
   active: boolean;
 }

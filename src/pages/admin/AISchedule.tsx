@@ -18,15 +18,6 @@ type GenerateResponse = {
   issues: Issue[];
 };
 
-type ResetResponse = {
-  ok: boolean;
-  month_start: string;
-  month_end: string;
-  deleted_sessions: number;
-  deleted_run_issues: number;
-  deleted_runs: number;
-};
-
 type SimSession = {
   id: string;
   date: string;
