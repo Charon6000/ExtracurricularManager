@@ -1,4 +1,6 @@
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { AlertCard } from '../shared/AlertCard';
 
 const STATS = [
   { label: 'Uczniowie', value: '30', icon: 'face', trend: '+2 w tym miesiącu', trendColor: 'text-green-500' },
@@ -13,14 +15,15 @@ const CLASSES = [
   { time: '18:30', name: 'Język Angielski - B1', volunteer: 'Marta Wiśniewska', room: 'Sala 102', status: 'Potwierdzone', statusColor: 'bg-green-500/10 text-green-600' },
 ];
 
-const ALERTS = [
-  { icon: 'error', color: 'red', title: 'Brak wolontariusza', desc: 'Zajęcia "Plastyka kreatywna" (16:00) nie mają przypisanego opiekuna.', action: 'Przypisz teraz' },
-  { icon: 'pending_actions', color: 'amber', title: 'Brak potwierdzenia', desc: '3 wolontariuszy nie potwierdziło obecności na jutrzejsze zajęcia.', action: 'Wyślij przypomnienie' },
-  { icon: 'info', color: 'blue', title: 'Nowy raport miesięczny', desc: 'Statystyki za Kwiecień są gotowe do pobrania.', action: 'Pobierz PDF' },
-];
-
 export default function AdminDashboard() {
   const navigate = useNavigate();
+  const [showAlert, setShowAlert] = useState(false);
+
+  const ALERTS = [
+    { icon: 'error', color: 'red', title: 'Brak wolontariusza', desc: 'Zajęcia "Plastyka kreatywna" (16:00) nie mają przypisanego opiekuna.', action: 'Przypisz teraz' },
+    { icon: 'pending_actions', color: 'amber', title: 'Brak potwierdzenia', desc: '3 wolontariuszy nie potwierdziło obecności na jutrzejsze zajęcia.', action: 'Wyślij przypomnienie', onClick: () => setShowAlert(true) },
+    { icon: 'info', color: 'blue', title: 'Nowy raport miesięczny', desc: 'Statystyki za Kwiecień są gotowe do pobrania.', action: 'Pobierz PDF' },
+  ];
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -113,7 +116,7 @@ export default function AdminDashboard() {
                 <div>
                   <p className={`font-bold text-${a.color}-900`}>{a.title}</p>
                   <p className={`text-xs text-${a.color}-800/80 mt-1`}>{a.desc}</p>
-                  <button onClick={() => alert('Action button clicked')} className={`mt-2 text-xs font-black uppercase text-${a.color}-600 hover:underline`}>{a.action}</button>
+                  <button onClick={a.onClick || (() => alert('Action button clicked'))} className={`mt-2 text-xs font-black uppercase text-${a.color}-600 hover:underline`}>{a.action}</button>
                 </div>
               </div>
             ))}
@@ -138,6 +141,18 @@ export default function AdminDashboard() {
           </div>
         </div>
       </div>
+
+      {showAlert && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+          <AlertCard
+            variant="info"
+            title="Przypomnienie wysłane!"
+            description="Powiadomienie zostało wysłane do 3 wolontariuszy, którzy nie potwierdzili obecności."
+            actionLabel="OK"
+            onAction={() => setShowAlert(false)}
+          />
+        </div>
+      )}
     </div>
   );
 }
