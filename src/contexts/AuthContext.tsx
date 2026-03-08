@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import type { User, UserRole, AuthState } from '../types';
+import type { User, AuthState } from '../types';
 
 const AuthContext = createContext<AuthState | null>(null);
 
