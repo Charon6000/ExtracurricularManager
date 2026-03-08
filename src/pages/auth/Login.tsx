@@ -1,12 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import type { UserRole } from '../../types';
-
-const ROLE_PATHS: Record<UserRole, string> = { superadmin: '/admin', parent: '/parent', volunteer: '/volunteer' };
 
 export default function Login() {
-  const { login, user, isAuthenticated } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -14,18 +11,13 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (isAuthenticated && user) {
-      navigate(ROLE_PATHS[user.role] ?? '/volunteer', { replace: true });
-    }
-  }, [isAuthenticated, user, navigate]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
       await login(email, password);
+      navigate('/', { replace: true });
     } catch (err: any) {
       setError(err.message || 'Blad logowania');
       setLoading(false);

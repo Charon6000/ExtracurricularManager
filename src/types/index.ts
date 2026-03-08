@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'parent' | 'volunteer';
+export type UserRole = 'admin' | 'superadmin' | 'parent' | 'volunteer';
 
 export interface User {
   id: string;
@@ -11,6 +11,7 @@ export interface User {
 export interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
+  loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
 }

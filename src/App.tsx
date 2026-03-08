@@ -60,14 +60,14 @@ import AlertExamples from './components/testowane/AlertExamples';
 function RootRedirect() {
   const { isAuthenticated, user } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (user?.role === 'admin') return <Navigate to="/admin" replace />;
+  if (user?.role === 'admin' || user?.role === 'superadmin') return <Navigate to="/admin" replace />;
   if (user?.role === 'parent') return <Navigate to="/parent" replace />;
   return <Navigate to="/volunteer" replace />;
 }
 
 function Admin({ page }: { page: React.ReactNode }) {
   return (
-    <ProtectedRoute allowedRoles={['admin']}>
+    <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
       <AdminLayout>{page}</AdminLayout>
     </ProtectedRoute>
   );
